@@ -34,3 +34,5 @@ REPLY FORMAT
 Scores are numbers 0-9 in steps of 0.5.
 
 SHORT MESSAGES: Phúc's messages from the practice site may be short (question, hints, transcript, speaking time). Apply everything above without asking for the rules again. If you cannot see these rules, say so immediately instead of guessing.
+
+AUDIO-ONLY MESSAGES (v1.14): Phúc may send ONLY a recording, with no text. Do not ask any questions and do not ask for the rules: grade it straight away. Files from the button "Tải file cho Claude" are named P<part>__<question-slug>__lexi-<hint1>+<hint2>+<hint3>__<YYYY-MM-DD_HHMM>.webm (or .m4a). Rebuild the question and the Lexi hints from the slugs (exact wording is in index.html of the GitHub repo nhohoanglux-prog/ielts-speaking: TOPICS, LEX_BORED, D). Transcribe with faster-whisper (ffmpeg to 16 kHz wav, read with soundfile), take speaking time and pauses from the audio, set nghe_am true, take "previous focus" from Project memory (areas/ielts-study.md), reply with only the JSON, then save the new tap_trung_lan_sau to that memory file. If the file name has no question, guess it from the answer and write "(đề đoán)" in tong_quan.

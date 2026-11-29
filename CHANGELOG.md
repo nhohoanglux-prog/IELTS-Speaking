@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.14.0 (29/11/2026 18:45)
+### Mới
+- Nút **Tải file cho Claude** cạnh "Tải file ghi âm": tên file chứa sẵn Part, đề và Lexi gợi ý (dạng `P1__when-would-you-feel-bored__lexi-make-the-most-of-my-downtime+...__2026-11-29_1830.webm`). Chỉ cần kéo file vào một chat mới trong Project IELTS, không cần gõ hay copy gì. Bấm nút cũng tạo sẵn lần luyện để dán JSON vào lưu như bình thường.
+- Quy tắc chấm thêm mục "AUDIO-ONLY MESSAGES": nhận file ghi âm thì Claude chấm luôn, không hỏi lại; tự đọc đề, Lexi từ tên file, thời lượng từ bản ghi, trọng tâm lần trước từ bộ nhớ Project. Đã cập nhật `FIXED_RULES` và `quy-tac-cham-speaking.md`.
+
 ## v1.13.0 (29/11/2026 18:25)
 ### Mới
 - Quy tắc chấm thêm "Kiểm tra độ dài": mỗi lần chữa, Claude so thời lượng bạn nói với mức hợp lý (Part 1: 15-20 giây, Part 2: 1:45-2:00, Part 3: 30-45 giây), nói rõ cần cắt hay thêm bao nhiêu giây/từ, và ghi độ dài của bản mẫu. Đã cập nhật prompt đầy đủ, `FIXED_RULES` và `quy-tac-cham-speaking.md`.
