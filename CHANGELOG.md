@@ -1,5 +1,12 @@
 # Nhật ký phiên bản
 
+## v1.1.0 (29/11/2026)
+### Mới
+- Đổi giao diện sang tông bạc hà và kem ấm, nút chính màu cam đỏ, thanh mục dạng tab (lấy cảm hứng cách dùng màu của Youpass).
+- Luyện nói chia hai cột trên máy tính; điểm 4 tiêu chí hiện thành ô tròn (xanh từ 6.5, cam, đỏ dưới 5.5); chỗ sai gạch đỏ, cách sửa xanh lá.
+- Hàng ô tròn "Lần luyện gần đây" theo điểm; phím tắt Space (nói/dừng) và R (rút đề).
+- Thêm `.nojekyll` để GitHub Pages phục vụ file trực tiếp.
+
 ## v1.0.0 (29/11/2026)
 ### Mới
 - Gộp 4 phần vào một trang web: Sổ tay (buổi 1), Part 1, Part 2, Luyện nói.

@@ -8,24 +8,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
-:root{--bg:#f4f6f9;--ink:#152030;--muted:#5a6779;--line:#dbe2ea;--accent:#1f4fa8;--hl:#d4e5ff;color-scheme:light}
+:root{--bg:#fdf5ec;--ink:#22302c;--muted:#6b7570;--line:#eedfcc;--accent:#0f7a5a;--hl:#e2f5ec;--mint:#a3e0c6;--orange:#ff6b35;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(#e5ebf4 1px,transparent 1px),linear-gradient(90deg,#e5ebf4 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
-header.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--accent);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+header.site{position:sticky;top:0;z-index:20;background:var(--mint);border-bottom:0;box-shadow:0 2px 0 #8fcfb3;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 16px}
 header.site .logo{font:800 17px "Bricolage Grotesque","Be Vietnam Pro",sans-serif;letter-spacing:-.01em;margin-right:auto}
-header.site .logo span{color:#cf1032}
+header.site .logo span{color:var(--orange)}
 header.site nav{display:flex;gap:6px;flex-wrap:wrap}
-header.site nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line)}
-header.site nav a:hover{background:var(--hl)}
-header.site nav a[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+header.site nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:7px 15px;border-radius:12px 12px 0 0;border:0;background:transparent}
+header.site nav a:hover{background:rgba(255,255,255,.5)}
+header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 .view{display:none;min-height:60vh}
 .view.on{display:block}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#5a6779;border:1px solid #dbe2ea;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.0.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -35,8 +35,8 @@ header.site nav a[aria-current="page"]{background:var(--ink);color:#fff;border-c
 <template id="t-so-tay"><style>
 /* Layout: sổ tay học — thanh buổi học trên cùng, mục lục dính bên trái, nội dung theo mục; điểm nhấn là "bút dạ xanh" giống chỗ anh Hiếu bôi trên bảng chấm điểm */
 :host{
-  --bg:#f4f6f9; --surface:#ffffff; --ink:#152030; --muted:#5a6779; --line:#dbe2ea;
-  --accent:#1f4fa8; --hl:#d4e5ff; --red:#cf1032; --ok:#23795a; --soft:#eef2f7;
+  --bg:#fdf5ec; --surface:#ffffff; --ink:#22302c; --muted:#6b7570; --line:#eedfcc;
+  --accent:#0f7a5a; --hl:#e2f5ec; --red:#e5322d; --ok:#16a34a; --soft:#f8eddf;
   --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-ipa:"Segoe UI","Noto Sans","Lucida Grande","DejaVu Sans",sans-serif;
@@ -121,7 +121,7 @@ h3{font-size:17px;font-weight:700}
 
 /* Two-col cards */
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
 .card h3 .tag{font:600 12px var(--f-body);color:var(--muted);margin-left:6px}
 .card ul{margin:0;padding-left:1.15em;display:grid;gap:5px}
 
@@ -726,7 +726,7 @@ td.w{font-weight:600;white-space:nowrap}
 
 </div></template>
 <template id="t-part-1"><style>
-:host{--bg:#f4f6f9;--surface:#ffffff;--ink:#152030;--muted:#5a6779;--line:#dbe2ea;--accent:#1f4fa8;--hl:#d4e5ff;--red:#cf1032;--soft:#eef2f7;--f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;--f-body:"Be Vietnam Pro",system-ui,sans-serif;display:block}
+:host{--bg:#fdf5ec;--surface:#ffffff;--ink:#22302c;--muted:#6b7570;--line:#eedfcc;--accent:#0f7a5a;--hl:#e2f5ec;--red:#e5322d;--soft:#f8eddf;--f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;--f-body:"Be Vietnam Pro",system-ui,sans-serif;display:block}
 *{box-sizing:border-box}
 .shell{color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.65;padding:8px 16px 64px}
 .wrap{max-width:900px;margin:0 auto;display:grid;gap:28px}
@@ -738,14 +738,14 @@ p{margin:0}
 .muted{color:var(--muted)} .small{font-size:13.5px}
 .lead{max-width:70ch;color:var(--muted)}
 .sec{display:grid;gap:14px;scroll-margin-top:76px;min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
 .card ul{margin:0;padding-left:1.15em;display:grid;gap:5px}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .note{border-left:3px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;max-width:76ch}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;font:600 14px var(--f-body);cursor:pointer}
+.btn{border:0;background:#ff6b35;color:#fff;border-radius:999px;padding:9px 18px;font:600 14px var(--f-body);cursor:pointer}
 .btn.ghost{background:var(--hl);color:var(--accent)}
-.btn.ok{background:#23795a;color:#fff}
+.btn.ok{background:#16a34a;color:#fff}
 .doc{background:#ffffff;color:#000000;font-family:"Montserrat",Arial,sans-serif;font-size:11pt;line-height:1.5;padding:26px 28px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
 .doc p{margin:0 0 10pt;font-family:"Montserrat",Arial,sans-serif;font-size:11pt;color:#000}
 .doc h2{font-family:"Montserrat",Arial,sans-serif;font-size:16pt;font-weight:700;margin:18pt 0 8pt;color:#000;border:0;padding:0}
@@ -832,7 +832,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase}
 </div></div>
 </div></div></template>
 <template id="t-part-2"><style>
-:host{--bg:#f4f6f9;--surface:#ffffff;--ink:#152030;--muted:#5a6779;--line:#dbe2ea;--accent:#1f4fa8;--hl:#d4e5ff;--red:#cf1032;--soft:#eef2f7;--f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;--f-body:"Be Vietnam Pro",system-ui,sans-serif;display:block}
+:host{--bg:#fdf5ec;--surface:#ffffff;--ink:#22302c;--muted:#6b7570;--line:#eedfcc;--accent:#0f7a5a;--hl:#e2f5ec;--red:#e5322d;--soft:#f8eddf;--f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;--f-body:"Be Vietnam Pro",system-ui,sans-serif;display:block}
 *{box-sizing:border-box}
 .shell{color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.65;padding:8px 16px 64px}
 .wrap{max-width:900px;margin:0 auto;display:grid;gap:28px}
@@ -844,14 +844,14 @@ p{margin:0}
 .muted{color:var(--muted)} .small{font-size:13.5px}
 .lead{max-width:70ch;color:var(--muted)}
 .sec{display:grid;gap:14px;scroll-margin-top:76px;min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
 .card ul{margin:0;padding-left:1.15em;display:grid;gap:5px}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .note{border-left:3px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;max-width:76ch}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;font:600 14px var(--f-body);cursor:pointer}
+.btn{border:0;background:#ff6b35;color:#fff;border-radius:999px;padding:9px 18px;font:600 14px var(--f-body);cursor:pointer}
 .btn.ghost{background:var(--hl);color:var(--accent)}
-.btn.ok{background:#23795a;color:#fff}
+.btn.ok{background:#16a34a;color:#fff}
 .doc{background:#ffffff;color:#000000;font-family:"Montserrat",Arial,sans-serif;font-size:11pt;line-height:1.5;padding:26px 28px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
 .doc p{margin:0 0 10pt;font-family:"Montserrat",Arial,sans-serif;font-size:11pt;color:#000}
 .doc h2{font-family:"Montserrat",Arial,sans-serif;font-size:16pt;font-weight:700;margin:18pt 0 8pt;color:#000;border:0;padding:0}
@@ -1004,55 +1004,65 @@ You should say: what the sport is · when and where you played it · why you sto
 </details></div>
 </div></div></template>
 <template id="t-luyen-noi"><style>
-:host{--bg:transparent;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e4e2da;--acc:#1f4fa8;--acc2:#d4e5ff;--warn:#fff4d6;--bad:#b42318;--rec:#c0392b}
+:host{--bg:transparent;--card:#fff;--ink:#22302c;--mute:#6b7570;--line:#eedfcc;--acc:#ff6b35;--acc2:#e2f5ec;--green:#16a34a;--deep:#0f7a5a;--warn:#fff1df;--bad:#e5322d;--rec:#e5322d}
 *{box-sizing:border-box}
 .shell{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:20px 14px 70px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 14px 70px}
 h1{font-size:21px;margin:0 0 2px}
 .sub{color:var(--mute);margin:0 0 14px;font-size:13px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
-.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.tab.on{background:#fff;color:var(--acc);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 select,textarea,button{font:inherit}
 select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
-button{font-size:13px;font-weight:600;border:0;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
-button.ghost{background:var(--acc2);color:var(--acc)}
+button{font-size:13.5px;font-weight:600;border:0;background:var(--acc);color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:var(--deep);color:var(--deep)}
 button.rec{background:var(--rec)}
 button:disabled{opacity:.5;cursor:default}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{background:#fff;color:var(--ink);border-radius:0;font-weight:500}
-.seg button.on{background:var(--acc);color:#fff}
+.seg button.on{background:var(--deep);color:#fff}
 .q{font-size:19px;font-weight:600;margin:12px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.chip{background:var(--acc2);color:var(--acc);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600}
+.chip{background:var(--acc2);color:var(--deep);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600}
 .chip small{font-weight:400;color:var(--mute)}
 .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-top:8px}
 textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;text-align:center}
 .partial{color:var(--mute);font-style:italic;min-height:22px;font-size:14px}
 .note{font-size:12.5px;color:var(--mute)}
 .warn{background:var(--warn);border-radius:10px;padding:9px 12px;font-size:13px;margin:8px 0}
 details{margin:6px 0}
-summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--acc)}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--deep)}
 .flow p{margin:2px 0}
-.res h3{font-size:14px;margin:14px 0 6px;color:var(--acc)}
+.res h3{font-size:14px;margin:14px 0 6px;color:var(--deep)}
 .res ul{margin:4px 0;padding-left:18px}
 .res li{margin:3px 0}
 .bands{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.band{border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;min-width:92px}
-.band b{display:block;font-size:20px;color:var(--acc)}
+.band{display:grid;justify-items:center;gap:4px;min-width:76px}
+.band b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:18px;color:#fff;background:#f59e0b}
+.band.hi b{background:var(--green)}
+.band.lo b{background:var(--bad)}
+.band.avg b{width:64px;height:64px;font-size:22px;box-shadow:0 0 0 4px #fff,0 0 0 6px currentColor}
 .band span{font-size:11px;color:var(--mute)}
 .bad{color:var(--bad)}
-.mark{color:#cf1032;text-decoration:line-through;text-decoration-thickness:2px;padding:0 2px}
-.good{color:#1f4fa8;font-weight:700}
+.mark{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px;padding:0 2px;font-weight:600}
+.good{color:var(--green);font-weight:700;border-bottom:2px solid var(--green)}
 .hist{border-top:1px solid var(--line);padding:8px 0}
 .hist .t{font-weight:600}
 pre{white-space:pre-wrap;background:#fafaf7;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;max-height:340px;overflow:auto}
 .hide{display:none}
 
-.card.res{border-left:4px solid #cf1032}
+.card.res{border-left:4px solid var(--green)}
+#pgP:not(.hide){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+@media (max-width:860px){#pgP:not(.hide){grid-template-columns:minmax(0,1fr)}}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;background:#f59e0b;border:0;padding:0;cursor:pointer}
+.dot.hi{background:var(--green)}.dot.lo{background:var(--bad)}.dot.na{background:#fff;color:var(--mute);border:1px solid var(--line)}
+kbd{font:600 11px 'Be Vietnam Pro',sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
 .shell{padding-top:20px}
 h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800;font-size:clamp(28px,4.5vw,40px)}
 </style><div class="shell"><div class="wrap">
@@ -1061,6 +1071,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div class="tabs"><button class="tab on" id="tabP">Luyện nói</button><button class="tab" id="tabH">Lịch sử và bộ nhớ</button></div>
 
 <div id="pgP">
+<div class="colL">
 <div class="card">
 <div class="row">
 <div class="seg"><button id="m1" class="on">Part 1</button><button id="m2">Part 2</button></div>
@@ -1077,6 +1088,9 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div id="empty" class="note" style="margin-top:10px">Bấm "Rút đề" để bắt đầu.</div>
 </div>
 
+<div class="card"><b>Lần luyện gần đây</b><div class="dots" id="dots"></div><p class="note" style="margin:8px 0 0">Phím tắt: <kbd>Space</kbd> nói hoặc dừng, <kbd>R</kbd> rút đề.</p></div>
+</div>
+<div class="colR">
 <div class="card hide" id="speakCard">
 <div class="row">
 <button id="mic" class="rec hide">Bắt đầu nói</button>
@@ -1092,6 +1106,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 </div>
 
 <div class="card res hide" id="res"></div>
+</div>
 </div>
 
 <div id="pgH" class="hide">
@@ -1456,7 +1471,7 @@ function renderFb(fb,into,meta){
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length*2)/2:'-';
  into.appendChild(h('b',null,'Kết quả chữa bài'));
  into.appendChild(h('p',null,esc(fb.tong_quan)));
- into.appendChild(h('div',{class:'bands'},[['Fluency',d.fluency],['Lexical',d.lexical],['Grammar',d.grammar],['Phát âm*',d.pronunciation],['Trung bình',avg]].map(function(x){return h('div',{class:'band'},h('b',null,esc(x[1])),h('span',null,x[0]))})));
+ into.appendChild(h('div',{class:'bands'},[['Fluency',d.fluency],['Lexical',d.lexical],['Grammar',d.grammar],['Phát âm*',d.pronunciation],['Trung bình',avg]].map(function(x,i){return h('div',{class:'band '+lvl(x[1])+(i===4?' avg':'')},h('b',null,esc(x[1])),h('span',null,x[0]))})));
  into.appendChild(h('p',{class:'note'},esc(d.ghi_chu)+' (Điểm là ước lượng từ văn bản, không nghe được âm thanh. *Phát âm chỉ là suy đoán từ chỗ nhận diện sai.)'));
  if(meta)into.appendChild(h('p',{class:'note'},meta));
  if((fb.da_lam_tot||[]).length){into.appendChild(h('h3',null,'Làm tốt'));into.appendChild(list(fb.da_lam_tot,function(x){return esc(x)}))}
@@ -1470,6 +1485,7 @@ function renderFb(fb,into,meta){
  if((fb.tu_moi||[]).length){into.appendChild(h('h3',null,'Từ mới thêm vào sổ'));into.appendChild(list(fb.tu_moi,function(x){return [h('b',null,esc(x.term)),' ('+esc(x.pos)+'): '+esc(x.vi)+(x.vd?' ('+esc(x.vd)+')':'')]}))}
  if(fb.tap_trung_lan_sau){into.appendChild(h('h3',null,'Tập trung lần sau'));into.appendChild(h('p',null,esc(fb.tap_trung_lan_sau)))}
 }
+function lvl(v){v=Number(v);return isNaN(v)?'na':v>=6.5?'hi':v<5.5?'lo':'mid'}
 function avgOf(fb){var d=(fb&&fb.diem)||{};var v=[d.fluency,d.lexical,d.grammar,d.pronunciation].map(Number).filter(function(x){return !isNaN(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*2)/2:null}
 async function save(a){
  var plain=JSON.parse(JSON.stringify(a));
@@ -1503,6 +1519,7 @@ function loadHist(){
 }
 function localLoad(){try{hist=JSON.parse(localStorage.getItem('spk_hist')||'[]')}catch(e){hist=[]}renderHist()}
 function renderHist(){
+ var dt=$('dots');clear(dt);var last=hist.slice(0,12).reverse();if(!last.length)dt.appendChild(h('span',{class:'note'},'Chưa có lần luyện nào.'));last.forEach(function(a,i){var av=avgOf(a.fb);dt.appendChild(h('button',{class:'dot '+lvl(av),title:a.q+(av?' · ~'+av:''),onclick:function(){$('tabH').onclick()}},av?String(av):String(i+1)))});
  var hb=$('hist');clear(hb);
  if(!hist.length)hb.appendChild(h('p',{class:'note'},'Chưa có lần luyện nào.'));
  hist.forEach(function(a){
@@ -1553,6 +1570,13 @@ $('sampleBtn').onclick=async function(){
  "In đậm cụm gợi ý đã dùng bằng **. Sau bài mẫu xuống một dòng, viết 1 câu tiếng Việt có dấu giải thích ngắn vì sao mở câu như vậy. Không thêm chuyện không có trong ý."].join("\n\n");
  var b=$('sampleBox');b.className='warn';copyText(p,function(ok){b.textContent=ok?'Đã copy yêu cầu câu mẫu. Dán vào chat Claude để nhận câu mẫu.':'Không copy được.'});
 };
+document.addEventListener('keydown',function(e){
+ if(!document.getElementById('v-luyen-noi').classList.contains('on'))return;
+ var t=(e.composedPath&&e.composedPath()[0])||e.target;var tag=(t&&t.tagName||'').toLowerCase();
+ if(tag==='textarea'||tag==='input'||tag==='select'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.code==='Space'){if(!$('mic').classList.contains('hide')&&cur){e.preventDefault();$('mic').click()}}
+ else if(e.key==='r'||e.key==='R'){e.preventDefault();$('draw').click()}
+});
 setMode(1);initCaps();
 }
 (function(){
