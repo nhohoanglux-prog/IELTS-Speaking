@@ -42,7 +42,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 
 ## Phát hành phiên bản
 1. Sửa `index.html`.
-2. Tăng số phiên bản (MAJOR.MINOR.PATCH) ở nhãn `v...` cạnh logo trong `index.html`.
+2. Tăng số phiên bản (MAJOR.MINOR.PATCH) ở nhãn `v...` cạnh logo trong `index.html` và sửa dòng "cập nhật dd/mm/yyyy hh:mm" ngay bên cạnh (giờ Việt Nam, lấy từ công cụ current_time vì đồng hồ máy chủ có thể lệch).
 3. Ghi mục mới lên đầu CHANGELOG.md: ngày, Mới / Sửa / Bỏ.
 4. Commit và push lên `main`. GitHub Pages tự cập nhật sau khoảng 1 phút.
 5. Cập nhật lại file này nếu cấu trúc thay đổi.

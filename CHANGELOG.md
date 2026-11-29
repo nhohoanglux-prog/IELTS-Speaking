@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.9.1 (29/11/2026 17:40)
+### Mới
+- Nhãn phiên bản cạnh logo hiện thêm ngày giờ cập nhật (giờ Việt Nam).
+
 ## v1.9.0 (29/11/2026)
 ### Mới
 - Tải lại trang không mất phiên luyện: câu hỏi, Lexi, chữ đang nói/gõ, bài chờ dán JSON và kết quả chữa gần nhất được khôi phục (`spk_session`).
