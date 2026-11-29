@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.2.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.2.1</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1096,7 +1096,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div class="card hide" id="speakCard">
 <div class="row">
 <button id="mic" class="rec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Bắt đầu nói</button>
-<span class="timer" id="timer">0:00</span>
+<span class="timer hide" id="timer">0:00</span><button class="ghost" id="showSecs">Hiện giây</button>
 <span class="note" id="target"></span>
 </div>
 <div class="partial" id="partial"></div>
@@ -1408,18 +1408,20 @@ function draw(){
   cur={mode:1,topic:t,q:q,hints:pick(LEXC,3)};
   $('hlab').textContent='Từ gợi ý Lexi của anh Hiếu (cố nhét 2–3 cụm vào câu trả lời)';
   var f=FRAME[q];$('frameBox').style.display=f?'':'none';clear($('frame'));if(f)f.forEach(function(l){$('frame').appendChild(h('p',null,'→ '+l))});
-  $('target').textContent='Mục tiêu: 15–20 giây';
+  $('target').textContent='';
  }else{var d=P2.filter(function(x){return x.id===topicSel.value})[0];
   cur={mode:2,topic:d.tag||d.title,q:d.title,hints:d.voc.map(function(v){return [v[0],v[2]]}),flow:d.flow};
   $('hlab').textContent='Từ vựng của đề (cố dùng vài từ)';
   $('frameBox').style.display=d.flow.length?'':'none';clear($('frame'));
   d.flow.forEach(function(act,k){act.forEach(function(l,j){$('frame').appendChild(h('p',{style:(j===0&&k>0?'margin-top:8px':'')},(j===0?'':'→ ')+l))})});
-  $('target').textContent='Mục tiêu: khoảng 2 phút';
+  $('target').textContent='';
   if(!cur.hints.length)cur.hints=pick(LEXC,3);
  }
  $('q').textContent=cur.q;$('sampleBox').className='warn hide';renderHints();$('qbox').className='';$('empty').className='hide';$('speakCard').className='card';$('res').className='card res hide';
  $('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('partial').textContent='';$('status').textContent='';
 }
+$('showSecs').onclick=function(){var t=$('timer');var on=t.classList.toggle('hide')===false;this.textContent=on?'Ẩn giây':'Hiện giây';try{localStorage.setItem('spk_secs',on?'1':'0')}catch(e){}};
+try{if(localStorage.getItem('spk_secs')==='1'){$('timer').classList.remove('hide');$('showSecs').textContent='Ẩn giây'}}catch(e){}
 $('draw').onclick=function(){draw();if($('autoAsk').checked)setTimeout(askQ,250)};
 var voiceEN=null;
 function pickVoice(){var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voiceEN=vs.filter(function(v){return /^en-GB/i.test(v.lang)}).concat(vs.filter(function(v){return /^en/i.test(v.lang)}))[0]||null}

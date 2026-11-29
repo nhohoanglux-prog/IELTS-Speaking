@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.2.1 (29/11/2026)
+### Sửa
+- Bỏ dòng mục tiêu thời gian; đồng hồ ẩn mặc định (vẫn chạy ngầm để tính từ/phút), nút "Hiện giây" để bật khi cần, nhớ lựa chọn.
+
 ## v1.2.0 (29/11/2026)
 ### Mới
 - Giám khảo đọc câu hỏi thành tiếng (giọng tiếng Anh của trình duyệt): nút "Giám khảo hỏi", tự đọc khi rút đề, tự mở mic sau khi hỏi xong, phím tắt H nghe lại.
