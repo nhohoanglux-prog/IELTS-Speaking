@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.15.1 (29/11/2026 18:58)
+### Mới
+- Quy tắc "REFLEX PRACTICE": bản mẫu (`ban_mau`) mở đầu bằng **Sườn** (ý 1 → ý 2 → ý 3, kèm Lexi), sau đó là **Một cách nói** để tham khảo chứ không phải để học thuộc. Khi chấm lần nói lại, Claude không trừ điểm vì nói khác bản mẫu; chỉ xét bạn có đi đủ sườn, đúng và tự nhiên, có dùng Lexi và vừa độ dài hay không.
+
 ## v1.15.0 (29/11/2026 18:56)
 ### Mới
 - Quy tắc chấm thêm mục "SCORING SOURCES": mọi điểm phải dựa trên bảng tiêu chí chấm Speaking chính thức của IELTS (ielts.org) và hướng dẫn của IDP, British Council; ghi rõ câu tiêu chí làm căn cứ trong `ghi_chu`; lỗi từ vựng, collocation đối chiếu Cambridge Dictionary hoặc Oxford Learner's Dictionaries. Đã cập nhật `FIXED_RULES` và `quy-tac-cham-speaking.md`.
