@@ -1,0 +1,37 @@
+# Sổ tay IELTS Speaking của Nho
+
+Trang web học IELTS Speaking (lớp anh Hiếu) của Phúc (Nho). Mục tiêu band 8.0.
+Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
+
+## Bắt đầu mỗi lần
+1. Đọc file này, rồi đọc CHANGELOG.md để biết đang ở phiên bản nào.
+2. Tài liệu buổi học (record, Lexi, đề) nằm trong Project claude.ai "MỤC TIÊU HỌC IELTS 8.0 CỦA NHO".
+3. Trả lời Phúc bằng tiếng Việt có dấu.
+
+## Cấu trúc
+- `index.html`: toàn bộ trang, một file duy nhất, không cần build.
+  - Thanh trên có 4 mục: `#so-tay`, `#part-1`, `#part-2`, `#luyen-noi`.
+  - Mỗi mục là một `<template id="t-...">`, được gắn vào Shadow DOM `#v-...` nên CSS không đè nhau.
+  - JS: `initSotay(R)`, `initPart2(R)`, `initSpeak(R)`; `R` là shadow root của mục đó (dùng `R.getElementById`).
+  - Dữ liệu trong JS: `LEX_BORED` (Lexi anh Hiếu), `TOPICS` (câu hỏi Part 1), `FRAME` (sườn Part 1), `D` (đề Part 2 Activities: flow + voc), `SAMPLES` (bài nói mẫu Part 2), `RULES` (quy tắc anh Hiếu dùng khi chữa bài).
+  - Khối copy vào Google Docs: `<div class="doc" id="...">` + nút `<button class="btn" data-t="id">`. Định dạng Docs: Montserrat 11pt, dòng ý bắt đầu bằng "→ ", từ vựng dạng **Term** (pos): nghĩa (ví dụ).
+- `CHANGELOG.md`: lịch sử phiên bản.
+
+## Quy ước nội dung
+- Chỉ dùng ý thật của Phúc; ý Claude tự thêm đánh dấu (*); chỗ chưa có ý ghi [ ].
+- Part 1: trả lời thẳng (diễn đạt lại, tránh "Yes, I do…"), mở rộng 1–2 câu, 15–20 giây, 2–3 cụm Lexi của anh Hiếu.
+- Part 2: 3 màn (bối cảnh và mục tiêu; một tình huống cụ thể; cảm xúc và kết), không liệt kê.
+- Phúc là sinh viên kiến trúc năm 4, có studio riêng.
+- Không xóa nội dung cũ của Phúc nếu chưa hỏi.
+
+## Luyện nói (trang tĩnh)
+- Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
+- Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
+- Không đặt khóa API nào vào trang (kho là public).
+
+## Phát hành phiên bản
+1. Sửa `index.html`.
+2. Tăng số phiên bản (MAJOR.MINOR.PATCH) ở nhãn `v...` cạnh logo trong `index.html`.
+3. Ghi mục mới lên đầu CHANGELOG.md: ngày, Mới / Sửa / Bỏ.
+4. Commit và push lên `main`. GitHub Pages tự cập nhật sau khoảng 1 phút.
+5. Cập nhật lại file này nếu cấu trúc thay đổi.
