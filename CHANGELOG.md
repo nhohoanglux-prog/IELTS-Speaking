@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.2.0 (29/11/2026)
+### Mới
+- Giám khảo đọc câu hỏi thành tiếng (giọng tiếng Anh của trình duyệt): nút "Giám khảo hỏi", tự đọc khi rút đề, tự mở mic sau khi hỏi xong, phím tắt H nghe lại.
+
 ## v1.1.2 (29/11/2026)
 ### Sửa
 - Nút "Bắt đầu nói" có biểu tượng micro và to hơn để dễ nhận ra.

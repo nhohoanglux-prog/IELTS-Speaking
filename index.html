@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.2</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.2.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1020,6 +1020,7 @@ select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;backgroun
 button{font-size:13.5px;font-weight:600;border:0;background:var(--acc);color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
 button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 button.ghost:hover{border-color:var(--deep);color:var(--deep)}
+button.ask{background:var(--deep);color:#fff}
 button.rec{background:var(--rec);font-size:15px;padding:11px 20px;box-shadow:0 3px 0 #b3231f}
 button:disabled{opacity:.5;cursor:default}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -1079,7 +1080,8 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <button id="draw">Rút đề</button>
 </div>
 <div id="qbox" class="hide">
-<div class="q" id="q"></div>
+<div class="row" style="margin:12px 0 4px"><button id="ask" class="ask">🔊 Giám khảo hỏi</button><label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="autoAsk" checked> Tự đọc khi rút đề</label><label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="autoMic" checked> Tự mở mic sau khi hỏi</label></div>
+<div class="q" id="q" style="margin-top:4px"></div>
 <div class="lab" id="hlab">Từ gợi ý (cố nhét 2–3 cụm vào câu trả lời)</div>
 <div class="chips" id="hints"></div>
 <div class="row"><button class="ghost" id="hideMean">Ẩn nghĩa</button><button class="ghost" id="more">Đổi từ gợi ý</button><button class="ghost" id="sampleBtn">Copy xin câu mẫu</button></div><div id="sampleBox" class="warn hide"></div>
@@ -1088,7 +1090,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div id="empty" class="note" style="margin-top:10px">Bấm "Rút đề" để bắt đầu.</div>
 </div>
 
-<div class="card"><b>Lần luyện gần đây</b><div class="dots" id="dots"></div><p class="note" style="margin:8px 0 0">Phím tắt: <kbd>Space</kbd> nói hoặc dừng, <kbd>R</kbd> rút đề.</p></div>
+<div class="card"><b>Lần luyện gần đây</b><div class="dots" id="dots"></div><p class="note" style="margin:8px 0 0">Phím tắt: <kbd>Space</kbd> nói hoặc dừng, <kbd>R</kbd> rút đề, <kbd>H</kbd> nghe giám khảo hỏi lại.</p></div>
 </div>
 <div class="colR">
 <div class="card hide" id="speakCard">
@@ -1418,7 +1420,22 @@ function draw(){
  $('q').textContent=cur.q;$('sampleBox').className='warn hide';renderHints();$('qbox').className='';$('empty').className='hide';$('speakCard').className='card';$('res').className='card res hide';
  $('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('partial').textContent='';$('status').textContent='';
 }
-$('draw').onclick=draw;
+$('draw').onclick=function(){draw();if($('autoAsk').checked)setTimeout(askQ,250)};
+var voiceEN=null;
+function pickVoice(){var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voiceEN=vs.filter(function(v){return /^en-GB/i.test(v.lang)}).concat(vs.filter(function(v){return /^en/i.test(v.lang)}))[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function askQ(){
+ if(!cur)return;
+ if(!window.speechSynthesis){$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt này không đọc được thành tiếng. Hãy dùng Chrome hoặc Edge.';return}
+ if(listening&&dict)dict.stop();
+ speechSynthesis.cancel();pickVoice();
+ var u=new SpeechSynthesisUtterance(cur.q);u.lang=(voiceEN&&voiceEN.lang)||'en-GB';if(voiceEN)u.voice=voiceEN;u.rate=.92;
+ $('ask').textContent='🔊 Đang hỏi...';
+ u.onend=function(){$('ask').textContent='🔊 Giám khảo hỏi';if($('autoMic').checked&&dict&&!listening){try{$('mic').click()}catch(e){}}};
+ u.onerror=function(){$('ask').textContent='🔊 Giám khảo hỏi'};
+ speechSynthesis.speak(u);
+}
+$('ask').onclick=askQ;
 $('hideMean').onclick=function(){hideM=!hideM;this.textContent=hideM?'Hiện nghĩa':'Ẩn nghĩa';if(cur)renderHints()};
 $('more').onclick=function(){if(!cur)return;if(mode===1)cur.hints=pick(LEXC,3);else cur.hints=pick(cur.hints.length>3?cur.hints:LEXC,3);renderHints()};
 $('clear').onclick=function(){$('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('res').className='card res hide'};
@@ -1576,6 +1593,7 @@ document.addEventListener('keydown',function(e){
  var t=(e.composedPath&&e.composedPath()[0])||e.target;var tag=(t&&t.tagName||'').toLowerCase();
  if(tag==='textarea'||tag==='input'||tag==='select'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code==='Space'){if(!$('mic').classList.contains('hide')&&cur){e.preventDefault();$('mic').click()}}
+ else if(e.key==='h'||e.key==='H'){e.preventDefault();$('ask').click()}
  else if(e.key==='r'||e.key==='R'){e.preventDefault();$('draw').click()}
 });
 setMode(1);initCaps();
