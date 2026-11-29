@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.10.0 (29/11/2026 17:41)
+### Mới
+- Lặp lại ngắt quãng cho các câu đã chữa: lịch ôn 1 - 3 - 7 - 14 - 30 ngày (`spk_sr`). Tab Lịch sử hiện hạn ôn từng câu, sắp theo hạn; tự đánh giá Nhớ rõ (sang mốc kế), Hơi quên (ôn lại sau khoảng nửa mốc), Quên (về 1 ngày). Banner trong Luyện nói báo số câu đến hạn hôm nay và nút Ôn câu đầu tiên.
+- Có phần giải thích cơ sở: đường cong quên Ebbinghaus, Cepeda 2008.
+
 ## v1.9.1 (29/11/2026 17:40)
 ### Mới
 - Nhãn phiên bản cạnh logo hiện thêm ngày giờ cập nhật (giờ Việt Nam).
