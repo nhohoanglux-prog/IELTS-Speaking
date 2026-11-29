@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.13.0 (29/11/2026 18:25)
+### Mới
+- Quy tắc chấm thêm "Kiểm tra độ dài": mỗi lần chữa, Claude so thời lượng bạn nói với mức hợp lý (Part 1: 15-20 giây, Part 2: 1:45-2:00, Part 3: 30-45 giây), nói rõ cần cắt hay thêm bao nhiêu giây/từ, và ghi độ dài của bản mẫu. Đã cập nhật prompt đầy đủ, `FIXED_RULES` và `quy-tac-cham-speaking.md`.
+
 ## v1.12.1 (29/11/2026 18:20)
 ### Sửa
 - Trình phát bản ghi âm: hiện đúng tổng thời lượng, thanh chạy theo thời gian và tua được. Trước đây Chrome ghi file webm không có thông tin độ dài nên trình phát hiện 0:00 và không tua được.
