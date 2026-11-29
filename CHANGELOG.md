@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.16.0 (29/11/2026 19:02)
+### Mới
+- Nút **Chọn thư mục lưu** (Chrome/Edge trên máy tính): chọn một lần thư mục riêng, ví dụ "IELTS ghi âm"; từ đó "Tải file cho Claude" lưu thẳng vào thư mục đó, không còn lẫn vào Downloads. Trình duyệt có thể hỏi lại quyền một lần mỗi phiên. Không chọn hoặc trình duyệt không hỗ trợ thì vẫn tải về Downloads như cũ.
+- Tên file bắt đầu bằng `IELTS__` nên nếu vẫn nằm trong Downloads thì các file ghi âm tự đứng cạnh nhau khi sắp theo tên, dễ nhận ra.
+
 ## v1.15.1 (29/11/2026 18:58)
 ### Mới
 - Quy tắc "REFLEX PRACTICE": bản mẫu (`ban_mau`) mở đầu bằng **Sườn** (ý 1 → ý 2 → ý 3, kèm Lexi), sau đó là **Một cách nói** để tham khảo chứ không phải để học thuộc. Khi chấm lần nói lại, Claude không trừ điểm vì nói khác bản mẫu; chỉ xét bạn có đi đủ sườn, đúng và tự nhiên, có dùng Lexi và vừa độ dài hay không.
