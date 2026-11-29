@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.7.0 (29/11/2026)
+### Mới
+- Luyện lại: sau khi lưu bài chữa có nút "Luyện lại câu này" (nạp đúng câu và đúng Lexi cũ) và "Đã ổn, qua câu khác".
+- Tab Lịch sử có khu "Cần luyện lại": mỗi câu đã chữa hiện số lần luyện, điểm qua các lần, nút Luyện lại và Đã ổn; câu đã ổn gom vào mục "Đã ổn" (bấm "Chưa ổn" để đưa lại). Trạng thái lưu `spk_done`.
+
 ## v1.6.1 (29/11/2026)
 ### Sửa
 - Điểm không có cơ sở được ghi rõ: Phát âm hiện "không chấm được, chưa nghe giọng" và không tính vào điểm trung bình (trừ khi có phân tích âm thanh thật, `nghe_am:true`); Fluency, Lexical, Grammar có nhãn "ước lượng". Prompt chữa bài yêu cầu Claude không chấm phát âm khi chưa nghe.

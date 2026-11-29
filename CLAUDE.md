@@ -33,6 +33,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Khi dán phản hồi, các cụm Lexi gợi ý của câu (`hints`) và `lexi_dung` được coi là "đã luyện": mục Từ vựng và Anki tự tick sẵn (`nho_vocab_auto`), có bộ lọc riêng, tag DaLuyen.
 - Tab Lịch sử (v1.6): nhật ký dạng thẻ nhóm theo ngày (giờ, Part, câu hỏi, điểm, Lexi ✓/thử, đoạn nói, nhận xét mở rộng), ô thống kê đầu trang, khối MD thu gọn ở cuối.
 - Chấm điểm trung thực (v1.6.1): Claude chỉ thấy chữ nên KHÔNG chấm phát âm (pronunciation null, nghe_am false); Fluency/Lexical/Grammar ghi là ước lượng. Muốn chấm có cơ sở: Phúc tải file ghi âm từ trang, gửi vào chat; Claude chạy Whisper (faster-whisper, model base.en, pip + HuggingFace chạy được trong workspace) lấy chữ chuẩn hơn Chrome, thời gian từng từ (đo ngắt nghỉ, tốc độ thật) và độ tin cậy từng từ (từ nào khó nghe); khi đó mới đặt nghe_am true. Vẫn không đánh giá được ngữ điệu, trọng âm một cách chắc chắn.
+- Luyện lại (v1.7): `redo()` nạp lại đúng câu và Lexi; khu "Cần luyện lại" trong tab Lịch sử; `spk_done` lưu câu đã ổn.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).

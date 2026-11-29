@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.6.1</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.7.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1184,6 +1184,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 
 <div id="pgH" class="hide">
 <div class="stats" id="stats"></div>
+<div class="card"><b>Cần luyện lại</b><p class="note">Các câu đã được chữa nhưng bạn chưa bấm "Đã ổn". Luyện lại đến khi nói trôi chảy rồi hãy bấm "Đã ổn".</p><div id="queue" class="tl"></div><details id="doneBox"><summary id="doneSum">Đã ổn</summary><div id="doneList" class="tl"></div></details></div>
 <div class="card"><b>Nhật ký các lần luyện</b><p class="note">Mới nhất ở trên. Bấm "Xem nhận xét" để mở bài chữa đầy đủ. Lịch sử lưu trong trình duyệt của máy này.</p><div id="hist" class="tl"></div></div>
 <div class="card"><b>Từ mới đã gom</b><div class="chips" id="vocab"></div></div>
 <div class="card"><b>Lexi của anh Hiếu: chưa dùng thành công lần nào</b><div class="chips" id="lexLeft"></div></div>
@@ -1475,9 +1476,9 @@ function setMode(m){mode=m;$('m1').className=m===1?'on':'';$('m2').className=m==
 $('m1').onclick=function(){setMode(1)};$('m2').onclick=function(){setMode(2)};
 function pick(a,n){var c=a.slice(),o=[];while(o.length<n&&c.length){o.push(c.splice(Math.floor(Math.random()*c.length),1)[0])}return o}
 function renderHints(){var box=$('hints');clear(box);cur.hints.forEach(function(x){box.appendChild(h('span',{class:'chip'},x[0],hideM?null:h('small',null,' · '+x[1])))})}
-function draw(){
- if(mode===1){var t=topicSel.value,qs=TOPICS[t],q=qs[Math.floor(Math.random()*qs.length)];
-  cur={mode:1,topic:t,q:q,hints:pick(LEXC,3)};
+function draw(fq,fh){
+ if(mode===1){var t=topicSel.value,qs=TOPICS[t],q=fq||qs[Math.floor(Math.random()*qs.length)];
+  cur={mode:1,topic:t,q:q,hints:fh||pick(LEXC,3)};
   $('hlab').textContent='Từ gợi ý Lexi của anh Hiếu (cố nhét 2–3 cụm vào câu trả lời)';
   var f=FRAME[q];$('frameBox').style.display=f?'':'none';clear($('frame'));if(f)f.forEach(function(l){$('frame').appendChild(h('p',null,'→ '+l))});
   $('target').textContent='';
@@ -1610,6 +1611,28 @@ async function save(a){
  try{if(db){await db.collection('attempts').doc(a.id).set(plain)}else{localStorage.setItem('spk_hist',JSON.stringify(hist.slice(0,60)))}}catch(e){try{localStorage.setItem('spk_hist',JSON.stringify(hist.slice(0,60)))}catch(x){}}
  renderHist();
 }
+var DONE_K='spk_done';
+function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_K)||'{}')}catch(e){return {}}}
+function setDone(q,on){var m=doneMap();if(on)m[q]=Date.now();else delete m[q];try{localStorage.setItem(DONE_K,JSON.stringify(m))}catch(e){}}
+function attemptsOf(q){return hist.filter(function(a){return a.q===q})}
+function hintPairs(terms){return (terms||[]).map(function(t){var f=LEX_BORED.filter(function(x){return x[0].toLowerCase()===String(t).toLowerCase()})[0];return [t,f?f[1]:'']})}
+function redo(q,m,topic,hintTerms){
+ setMode(m);
+ if(m===1){topicSel.value=topic;if(topicSel.value!==topic){var t2=Object.keys(TOPICS).filter(function(k){return TOPICS[k].indexOf(q)>=0})[0];if(t2)topicSel.value=t2}draw(q,hintPairs(hintTerms))}
+ else{var d=P2.filter(function(x){return (x.tag||x.title)===topic||x.title===q})[0];if(d)topicSel.value=d.id;draw()}
+ $('tabP').click();
+ var n=attemptsOf(q).length;$('status').textContent='Luyện lại câu này (đã luyện '+n+' lần). Cố nói khác lần trước và dùng thêm Lexi.';
+ try{window.scrollTo(0,0)}catch(e){}
+ if($('autoAsk').checked)setTimeout(askQ,250);
+}
+function finishQ(q){setDone(q,true);renderHist();$('status').textContent='Đã đánh dấu ổn. Rút câu mới nhé.';$('draw').click()}
+function actionRow(a){
+ var n=attemptsOf(a.q).length;
+ return h('div',{class:'row',style:'margin-top:10px'},
+  h('button',{onclick:function(){redo(a.q,a.mode,a.topic,a.hints)}},'Luyện lại câu này'),
+  h('button',{class:'ghost',onclick:function(){finishQ(a.q)}},'Đã ổn, qua câu khác'),
+  h('span',{class:'note'},'Đã luyện '+n+' lần'));
+}
 $('grade').onclick=function(){
  if(!cur)return;var tx=$('tx').value.trim();var words=tx.split(/\s+/).filter(Boolean).length;
  if(words<8){$('status').textContent='Bài nói còn quá ngắn, hãy nói hoặc gõ thêm.';return}
@@ -1626,7 +1649,7 @@ $('savePaste').onclick=async function(){
  var raw=$('fbPaste').value;var m=raw.match(/```json\s*([\s\S]*?)```/);var fb;
  try{fb=m?JSON.parse(m[1]):parseJ(raw)}catch(e){$('pasteSt').textContent='Không tìm thấy khối JSON trong phản hồi. Hãy dán toàn bộ câu trả lời của Claude.';return}
  if(!pending){$('pasteSt').textContent='Hãy rút đề và bấm "Copy gửi Claude" trước.';return}
- var a=pending;a.fb=fb;renderFb(fb,$('res'),a.wpm?('Bạn nói khoảng '+a.wpm+' từ/phút.'):null);await save(a);
+ var a=pending;a.fb=fb;renderFb(fb,$('res'),a.wpm?('Bạn nói khoảng '+a.wpm+' từ/phút.'):null);await save(a);$('res').appendChild(actionRow(a));
  $('pasteSt').textContent='Đã lưu vào lịch sử.';$('fbPaste').value='';pending=null;
 };
 function loadHist(){
@@ -1639,6 +1662,24 @@ function renderHist(){
  var dt=$('dots');clear(dt);var last=hist.slice(0,12).reverse();if(!last.length)dt.appendChild(h('span',{class:'note'},'Chưa có lần luyện nào.'));last.forEach(function(a,i){var av=avgOf(a.fb);dt.appendChild(h('button',{class:'dot '+lvl(av),title:a.q+(av?' · ~'+av:''),onclick:function(){$('tabH').onclick()}},av?String(av):String(i+1)))});
  var hb=$('hist');clear(hb);
  if(!hist.length)hb.appendChild(h('p',{class:'note'},'Chưa có lần luyện nào.'));
+ var dm=doneMap(),byQ={},order=[];
+ hist.forEach(function(a){if(!a.fb)return;if(!byQ[a.q]){byQ[a.q]=[];order.push(a.q)}byQ[a.q].push(a)});
+ var qe=$('queue'),de=$('doneList');clear(qe);clear(de);var nd=0,nq=0;
+ order.forEach(function(q){
+  var at=byQ[q].slice().reverse(),last=byQ[q][0],sc=at.map(function(a){return avgOf(a.fb)}).filter(Boolean);
+  var isDone=!!dm[q];
+  var row=h('div',{class:'att '+lvl(sc.length?sc[sc.length-1]:null)},
+   h('div',{class:'av'},sc.length?String(sc[sc.length-1]):'?'),
+   h('div',null,h('div',{class:'meta'},'Part '+last.mode,esc(last.topic),at.length+' lần luyện'),
+    h('div',{class:'qq'},esc(q)),
+    sc.length>1?h('div',{class:'note'},'Điểm ước lượng qua các lần: '+sc.join(' → ')):null,
+    h('div',{class:'row',style:'margin-top:6px'},
+     h('button',{onclick:function(){redo(q,last.mode,last.topic,last.hints)}},'Luyện lại'),
+     isDone?h('button',{class:'ghost',onclick:function(){setDone(q,false);renderHist()}},'Chưa ổn, luyện tiếp'):h('button',{class:'ghost',onclick:function(){setDone(q,true);renderHist()}},'Đã ổn'))));
+  if(isDone){nd++;de.appendChild(row)}else{nq++;qe.appendChild(row)}
+ });
+ if(!nq)qe.appendChild(h('p',{class:'note'},order.length?'Hết câu cần luyện lại. Rút đề mới nhé.':'Chưa có câu nào được chữa.'));
+ $('doneSum').textContent='Đã ổn ('+nd+')';
  var lastDay='';
  hist.forEach(function(a){
   var av=avgOf(a.fb),dd=new Date(a.ts),day=dd.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
