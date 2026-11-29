@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.1</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1093,7 +1093,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div class="colR">
 <div class="card hide" id="speakCard">
 <div class="row">
-<button id="mic" class="rec hide">Bắt đầu nói</button>
+<button id="mic" class="rec">Bắt đầu nói</button>
 <span class="timer" id="timer">0:00</span>
 <span class="note" id="target"></span>
 </div>
@@ -1442,7 +1442,7 @@ function initCaps(){
   stop:function(){want=false;try{rec&&rec.stop()}catch(e){}$('partial').textContent='';setListening(false);return Promise.resolve()}};
  $('mic').className='rec';loadHist();
 }
-function showNoMic(){$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt này chưa nhận giọng nói (dùng Chrome để có mic). Bạn gõ vào ô bên dưới, hoặc bấm micro trên bàn phím điện thoại để đọc rồi chữa bài.'}
+function showNoMic(){$('mic').onclick=function(){$('micWarn').style.display='';};$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt này chưa nhận giọng nói (dùng Chrome để có mic). Bạn gõ vào ô bên dưới, hoặc bấm micro trên bàn phím điện thoại để đọc rồi chữa bài.'}
 function esc(s){return String(s==null?'':s)}
 function parseJ(t){var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<0)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}
 function lastFocus(){return hist.slice(0,3).map(function(a){return a.fb&&a.fb.tap_trung_lan_sau}).filter(Boolean)}

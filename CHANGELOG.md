@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.1.1 (29/11/2026)
+### Sửa
+- Nút mic luôn hiện; nếu trình duyệt không nhận giọng nói thì bấm vào sẽ báo cách xử lý (dùng Chrome hoặc gõ tay).
+
 ## v1.1.0 (29/11/2026)
 ### Mới
 - Đổi giao diện sang tông bạc hà và kem ấm, nút chính màu cam đỏ, thanh mục dạng tab (lấy cảm hứng cách dùng màu của Youpass).
