@@ -1,5 +1,11 @@
 # Nhật ký phiên bản
 
+## v1.12.0 (29/11/2026 18:10)
+### Sửa
+- Mic: khi bấm dừng (hoặc Chrome tự ngắt rồi bật lại), câu đang nghe dở chưa được chốt không còn bị xóa mà được ghi vào ô chữ. Trước đây hay mất câu cuối.
+### Mới
+- Quy tắc chấm: chỉ trả về một khối JSON, không viết nhận xét bên ngoài; chấm và gợi ý vừa sức band 5-7; có file ghi âm thì Claude chép lại bằng Whisper trước. Đã cập nhật cả prompt đầy đủ, `FIXED_RULES` và `quy-tac-cham-speaking.md`.
+
 ## v1.11.0 (29/11/2026 17:48)
 ### Mới
 - Khối "Quy tắc cố định" (tiếng Anh cho đỡ tốn token, có nút Copy) để dán một lần vào Instructions của Project; cũng lưu trong repo ở `quy-tac-cham-speaking.md`.

@@ -38,8 +38,10 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Khôi phục phiên (v1.9): `saveSess()` ghi `spk_session` (câu, Lexi, chữ, pending); `restoreSession()` chạy sau `loadHist()`; `openAttempt(a)` mở lại một lần luyện từ chấm tròn hoặc Lịch sử.
 - Lặp lại ngắt quãng (v1.10): `spk_sr` {câu: {step, due, log}}, mốc `INTV=[1,3,7,14,30]` ngày; `srEnsure` khi lưu lần chữa đầu, `srRate` khi Phúc tự đánh giá; banner `#srBan`. Từ vựng thì Anki lo lịch ôn riêng.
 - Quy tắc cố định (v1.11): hằng `FIXED_RULES` trong index.html và file `quy-tac-cham-speaking.md` (giữ hai nơi khớp nhau). Phúc dán vào Instructions của Project; ô "Prompt gọn" (`spk_compact`) gửi bản ngắn dựa vào đó. Khi đổi quy tắc anh Hiếu phải sửa cả `RULES`, `FIXED_RULES` và file này.
+- Mic (v1.12): `lastPart` giữ đoạn chưa chốt; `flushPart()` ghi nó vào ô chữ khi `onend` hoặc 1,5 giây sau khi bấm dừng, để không mất câu cuối.
+- Phản hồi (v1.12): Claude chỉ trả một khối JSON, chấm và gợi ý ở mức band 5-7.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
-- Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
+- Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude chỉ trả một khối ```json; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).
 
 ## Phát hành phiên bản
