@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.14.2 (29/11/2026 18:46)
+### Sửa
+- Điểm trung bình: khi chấm bằng file ghi âm (`nghe_am` true) nhưng không có điểm phát âm (`null`), trang tính phát âm thành 0 nên trung bình bị kéo xuống (5 + 5 + 4,5 + 0 → 3,5). Giờ bỏ qua điểm trống, chỉ lấy trung bình các tiêu chí có điểm, nên lần này thành 5.0. Lịch sử cũ tự tính lại.
+
 ## v1.14.1 (29/11/2026 18:44)
 ### Sửa
 - Tên file "Tải file cho Claude": các cụm Lexi giờ ngăn bằng dấu `_` thay cho `+`, vì khi gửi vào chat Claude dấu `+` bị xóa làm các cụm dính liền nhau.

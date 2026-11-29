@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.14.1</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 18:44</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.14.2</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 18:46</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1613,7 +1613,7 @@ function boldify(txt,parent){var parts=esc(txt).split('**');parts.forEach(functi
 function list(items,fn){return h('ul',null,(items||[]).map(function(x){return h('li',null,fn(x))}))}
 function renderFb(fb,into,meta){
  clear(into);into.className='card res';
- var d=fb.diem||{};var vals=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).map(Number).filter(function(x){return !isNaN(x)});
+ var d=fb.diem||{};var vals=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).filter(function(x){return x!=null&&x!==''}).map(Number).filter(function(x){return !isNaN(x)});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length*2)/2:'-';
  into.appendChild(h('b',null,'Kết quả chữa bài'));
  into.appendChild(h('p',null,esc(fb.tong_quan)));
@@ -1632,7 +1632,7 @@ function renderFb(fb,into,meta){
  if(fb.tap_trung_lan_sau){into.appendChild(h('h3',null,'Tập trung lần sau'));into.appendChild(h('p',null,esc(fb.tap_trung_lan_sau)))}
 }
 function lvl(v){v=Number(v);return isNaN(v)?'na':v>=6.5?'hi':v<5.5?'lo':'mid'}
-function avgOf(fb){var d=(fb&&fb.diem)||{};var v=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).map(Number).filter(function(x){return !isNaN(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*2)/2:null}
+function avgOf(fb){var d=(fb&&fb.diem)||{};var v=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).filter(function(x){return x!=null&&x!==''}).map(Number).filter(function(x){return !isNaN(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*2)/2:null}
 async function save(a){
  srEnsure(a.q,a.ts);
  var plain=JSON.parse(JSON.stringify(a));
