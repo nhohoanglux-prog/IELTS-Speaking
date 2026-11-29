@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.1.2 (29/11/2026)
+### Sửa
+- Nút "Bắt đầu nói" có biểu tượng micro và to hơn để dễ nhận ra.
+
 ## v1.1.1 (29/11/2026)
 ### Sửa
 - Nút mic luôn hiện; nếu trình duyệt không nhận giọng nói thì bấm vào sẽ báo cách xử lý (dùng Chrome hoặc gõ tay).

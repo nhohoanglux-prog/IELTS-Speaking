@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.1</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.1.2</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1020,7 +1020,7 @@ select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;backgroun
 button{font-size:13.5px;font-weight:600;border:0;background:var(--acc);color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
 button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 button.ghost:hover{border-color:var(--deep);color:var(--deep)}
-button.rec{background:var(--rec)}
+button.rec{background:var(--rec);font-size:15px;padding:11px 20px;box-shadow:0 3px 0 #b3231f}
 button:disabled{opacity:.5;cursor:default}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{background:#fff;color:var(--ink);border-radius:0;font-weight:500}
@@ -1093,7 +1093,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div class="colR">
 <div class="card hide" id="speakCard">
 <div class="row">
-<button id="mic" class="rec">Bắt đầu nói</button>
+<button id="mic" class="rec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Bắt đầu nói</button>
 <span class="timer" id="timer">0:00</span>
 <span class="note" id="target"></span>
 </div>
@@ -1424,7 +1424,8 @@ $('more').onclick=function(){if(!cur)return;if(mode===1)cur.hints=pick(LEXC,3);e
 $('clear').onclick=function(){$('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('res').className='card res hide'};
 function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function appendTx(t){var v=$('tx').value;$('tx').value=(v&&!/\s$/.test(v)?v+' ':v)+t}
-function setListening(on){listening=on;$('mic').textContent=on?'Dừng':'Bắt đầu nói';if(on){usedSecs=true;if(!tId){tId=setInterval(function(){secs++;$('timer').textContent=fmt(secs)},1000)}}else{if(tId){clearInterval(tId);tId=null}}}
+var ICON_MIC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function setListening(on){listening=on;$('mic').innerHTML=ICON_MIC+(on?'Dừng':'Bắt đầu nói');if(on){usedSecs=true;if(!tId){tId=setInterval(function(){secs++;$('timer').textContent=fmt(secs)},1000)}}else{if(tId){clearInterval(tId);tId=null}}}
 $('mic').onclick=function(){
  if(!dict)return;if(listening){dict.stop();return}
  if(listening){dict.stop().catch(function(){});return}
