@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.4.1 (29/11/2026)
+### Sửa
+- Khung ghi âm hiện ngay khi bắt đầu nói, có dòng trạng thái (đang ghi, lỗi mic, không thu được âm thanh) để biết vì sao chưa có bản nghe lại; ghi theo từng giây để không mất dữ liệu.
+
 ## v1.4.0 (29/11/2026)
 ### Mới
 - Luyện nói: ghi âm giọng thật song song với nhận diện chữ; sau khi bấm Dừng có trình phát để nghe lại và nút "Tải file ghi âm" (.webm/.m4a) để gửi cho người khác kiểm tra.

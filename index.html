@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.4.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.4.1</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1512,9 +1512,10 @@ function initCaps(){
  try{var sl=localStorage.getItem('spk_lang');if(sl)$('srLang').value=sl}catch(e){}
  $('srLang').onchange=function(){try{localStorage.setItem('spk_lang',$('srLang').value)}catch(e){}};
  function startRec(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){$('audNote').textContent='Trình duyệt này không ghi âm được.';return}
+  $('recBox').classList.remove('hide');$('audNote').textContent='Đang ghi âm… nói xong bấm Dừng để nghe lại.';
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('audNote').textContent='Trình duyệt này không ghi âm được (cần Chrome/Edge/Safari mới).';return}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(st){
-   if(!want){st.getTracks().forEach(function(t){t.stop()});return}
+   if(!want){st.getTracks().forEach(function(t){t.stop()});$('audNote').textContent='Bạn dừng trước khi mic kịp bật. Bấm nói lại và đợi 1 giây rồi hãy nói.';return}
    stream=st;chunks=[];
    var mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
    try{mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st)}catch(e){return}
@@ -1522,14 +1523,14 @@ function initCaps(){
    mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
    mr.onstop=function(){
     if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
-    if(!chunks.length)return;
+    if(!chunks.length){$('audNote').textContent='Không thu được âm thanh (bấm Dừng quá sớm hoặc mic bị chiếm). Thử nói lại ít nhất vài giây.';return}
     var b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
     if(audURL)URL.revokeObjectURL(audURL);audURL=URL.createObjectURL(b);
     $('aud').src=audURL;$('recBox').classList.remove('hide');
-    $('audNote').textContent='Bản ghi nằm trong trình duyệt, chưa gửi đi đâu. Bấm Bắt đầu nói lần nữa sẽ ghi đè bản này.';
+    $('audNote').textContent='Bấm nút phát ở trên để nghe lại. Bản ghi nằm trong trình duyệt, chưa gửi đi đâu; bấm Bắt đầu nói lần nữa sẽ ghi đè.';
    };
-   mr.start();
-  }).catch(function(){$('audNote').textContent='Không ghi âm được (chưa cho phép mic).'})
+   mr.start(1000);
+  }).catch(function(e){$('audNote').textContent='Không ghi âm được: '+(e&&e.name||'lỗi mic')+'. Kiểm tra quyền mic ở ổ khóa trên thanh địa chỉ.'})
  }
  function stopRec(){try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){}}
  $('audDl').onclick=function(){if(!audURL)return;var a=document.createElement('a');a.href=audURL;var d=new Date();a.download='ghi-am-'+d.toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+audExt;document.body.appendChild(a);a.click();a.remove()};
