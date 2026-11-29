@@ -40,7 +40,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Quy tắc cố định (v1.11): hằng `FIXED_RULES` trong index.html và file `quy-tac-cham-speaking.md` (giữ hai nơi khớp nhau). Phúc dán vào Instructions của Project; ô "Prompt gọn" (`spk_compact`) gửi bản ngắn dựa vào đó. Khi đổi quy tắc anh Hiếu phải sửa cả `RULES`, `FIXED_RULES` và file này.
 - Mic (v1.12): `lastPart` giữ đoạn chưa chốt; `flushPart()` ghi nó vào ô chữ khi `onend` hoặc 1,5 giây sau khi bấm dừng, để không mất câu cuối.
 - Phản hồi (v1.12): Claude chỉ trả một khối JSON, chấm và gợi ý ở mức band 5-7.
-- Gửi chỉ file ghi âm (v1.14): nút `#audClaude` tải bản ghi với tên `P<part>__<slug đề>__lexi-<slug1>+<slug2>__<ngày_giờ>.webm` (hàm `slug()`), đồng thời tạo `pending` (có trường `audio`). Claude nhận file là chấm luôn theo mục AUDIO-ONLY MESSAGES trong quy tắc cố định, không hỏi lại.
+- Gửi chỉ file ghi âm (v1.14): nút `#audClaude` tải bản ghi với tên `P<part>__<slug đề>__lexi-<slug1>_<slug2>__<ngày_giờ>.webm` (hàm `slug()`), đồng thời tạo `pending` (có trường `audio`). Claude nhận file là chấm luôn theo mục AUDIO-ONLY MESSAGES trong quy tắc cố định, không hỏi lại.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude chỉ trả một khối ```json; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).
