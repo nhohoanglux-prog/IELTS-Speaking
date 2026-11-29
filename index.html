@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.7.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.8.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1117,6 +1117,7 @@ summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--deep)}
 .att .sc span{font-size:12px;background:var(--soft,#f8eddf);border-radius:99px;padding:2px 9px}
 .att .say{font-size:13px;color:var(--ink);background:#fafaf7;border-left:3px solid var(--line);padding:6px 10px;border-radius:6px;margin:6px 0}
 .att .focus{font-size:13px;color:var(--deep,#0f7a5a);margin:4px 0}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;font-size:13px}.trail .lv{border-radius:99px;padding:3px 10px;font-weight:700;color:#fff;background:#f59e0b}.trail .lv.hi{background:var(--green)}.trail .lv.lo{background:var(--bad)}.trail .lv.na{background:#fff;color:var(--mute);border:1px solid var(--line)}
 .chip.ok{background:#dcf5e5;color:#0f6a3a}.chip.try{background:#fff4d6;color:#7a5a00}
 .hist .t{font-weight:600}
 pre{white-space:pre-wrap;background:#fafaf7;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;max-height:340px;overflow:auto}
@@ -1147,6 +1148,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div id="qbox" class="hide">
 <div class="row" style="margin:12px 0 4px"><button id="ask" class="ask">🔊 Giám khảo hỏi</button><label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="autoAsk" checked> Tự đọc khi rút đề</label><label class="note" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="autoMic" checked> Tự mở mic sau khi hỏi</label></div>
 <div class="q" id="q" style="margin-top:4px"></div>
+<div class="trail" id="trail"></div>
 <div class="lab" id="hlab">Từ gợi ý (cố nhét 2–3 cụm vào câu trả lời)</div>
 <div class="chips" id="hints"></div>
 <div class="row"><button class="ghost" id="hideMean">Ẩn nghĩa</button><button class="ghost" id="more">Đổi từ gợi ý</button><button class="ghost" id="sampleBtn">Copy xin câu mẫu</button></div><div id="sampleBox" class="warn hide"></div>
@@ -1492,6 +1494,7 @@ function draw(fq,fh){
  }
  $('q').textContent=cur.q;$('sampleBox').className='warn hide';renderHints();$('qbox').className='';$('empty').className='hide';$('speakCard').className='card';$('res').className='card res hide';
  $('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('partial').textContent='';$('status').textContent='';
+ updateTrail();
 }
 $('showSecs').onclick=function(){var t=$('timer');var on=t.classList.toggle('hide')===false;this.textContent=on?'Ẩn giây':'Hiện giây';try{localStorage.setItem('spk_secs',on?'1':'0')}catch(e){}};
 try{if(localStorage.getItem('spk_secs')==='1'){$('timer').classList.remove('hide');$('showSecs').textContent='Ẩn giây'}}catch(e){}
@@ -1614,6 +1617,25 @@ async function save(a){
 var DONE_K='spk_done';
 function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_K)||'{}')}catch(e){return {}}}
 function setDone(q,on){var m=doneMap();if(on)m[q]=Date.now();else delete m[q];try{localStorage.setItem(DONE_K,JSON.stringify(m))}catch(e){}}
+function updateTrail(){
+ var t=$('trail');if(!t)return;clear(t);if(!cur)return;
+ var at=attemptsOf(cur.q).slice().reverse();
+ if(!at.length)return;
+ t.appendChild(h('span',{class:'note'},'Các lần nói câu này:'));
+ at.forEach(function(a,i){var v=avgOf(a.fb);t.appendChild(h('span',{class:'lv '+lvl(v)},'Lần '+(i+1)+(v?': '+v:': chưa chấm')))});
+ t.appendChild(h('span',{class:'note'},'(điểm ước lượng từ chữ)'));
+}
+function redoSame(){
+ if(!cur)return;
+ if(listening&&dict)dict.stop();
+ $('tx').value='';secs=0;usedSecs=false;$('timer').textContent='0:00';$('partial').textContent='';
+ pending=null;$('pasteBox').className='';$('pasteSt').textContent='';$('fbPaste').value='';
+ var n=attemptsOf(cur.q).length;
+ $('status').textContent='Lần '+(n+1)+': nói lại câu này. Nhận xét lần trước vẫn nằm bên dưới. Nói xong bấm "Copy gửi Claude chữa", rồi dán JSON mới vào ô bên dưới để cập nhật.';
+ updateTrail();
+ if($('autoAsk').checked)setTimeout(askQ,250);
+ try{$('speakCard').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}
 function attemptsOf(q){return hist.filter(function(a){return a.q===q})}
 function hintPairs(terms){return (terms||[]).map(function(t){var f=LEX_BORED.filter(function(x){return x[0].toLowerCase()===String(t).toLowerCase()})[0];return [t,f?f[1]:'']})}
 function redo(q,m,topic,hintTerms){
@@ -1629,7 +1651,7 @@ function finishQ(q){setDone(q,true);renderHist();$('status').textContent='Đã �
 function actionRow(a){
  var n=attemptsOf(a.q).length;
  return h('div',{class:'row',style:'margin-top:10px'},
-  h('button',{onclick:function(){redo(a.q,a.mode,a.topic,a.hints)}},'Luyện lại câu này'),
+  h('button',{onclick:redoSame},'OK, nói lại câu này'),
   h('button',{class:'ghost',onclick:function(){finishQ(a.q)}},'Đã ổn, qua câu khác'),
   h('span',{class:'note'},'Đã luyện '+n+' lần'));
 }
@@ -1648,9 +1670,13 @@ function copyText(t,cb){try{navigator.clipboard.writeText(t).then(function(){cb(
 $('savePaste').onclick=async function(){
  var raw=$('fbPaste').value;var m=raw.match(/```json\s*([\s\S]*?)```/);var fb;
  try{fb=m?JSON.parse(m[1]):parseJ(raw)}catch(e){$('pasteSt').textContent='Không tìm thấy khối JSON trong phản hồi. Hãy dán toàn bộ câu trả lời của Claude.';return}
- if(!pending){$('pasteSt').textContent='Hãy rút đề và bấm "Copy gửi Claude" trước.';return}
- var a=pending;a.fb=fb;renderFb(fb,$('res'),a.wpm?('Bạn nói khoảng '+a.wpm+' từ/phút.'):null);await save(a);$('res').appendChild(actionRow(a));
- $('pasteSt').textContent='Đã lưu vào lịch sử.';$('fbPaste').value='';pending=null;
+ var a=pending,upd=false;
+ if(!a&&cur){var ex=attemptsOf(cur.q)[0];if(ex){a=JSON.parse(JSON.stringify(ex));upd=true}}
+ if(!a){$('pasteSt').textContent='Hãy rút đề và bấm "Copy gửi Claude" trước.';return}
+ if(a.fb){a.rev=(a.rev||[]).concat([{v:a.fbv||1,ts:a.fbts||a.ts,fb:a.fb}]);upd=true}
+ a.fb=fb;a.fbv=(a.fbv||0)+1;a.fbts=Date.now();
+ renderFb(fb,$('res'),a.wpm?('Bạn nói khoảng '+a.wpm+' từ/phút.'):null);await save(a);$('res').appendChild(actionRow(a));updateTrail();
+ $('pasteSt').textContent=upd?('Đã cập nhật JSON, giờ là bản v'+a.fbv+' của lần này (bản cũ vẫn được giữ).'):'Đã lưu vào lịch sử (JSON bản v1).';$('fbPaste').value='';pending=null;$('pasteBox').className='';
 };
 function loadHist(){
  var done=false;
@@ -1688,7 +1714,7 @@ function renderHist(){
   var card=h('div',{class:'att '+lvl(av)});
   card.appendChild(h('div',{class:'av'},av?String(av):'chưa chấm'));
   var body=h('div',null);
-  body.appendChild(h('div',{class:'meta'},dd.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),h('span',{class:'t'},'Part '+a.mode),esc(a.topic),a.wpm?a.wpm+' từ/phút':'',a.secs?a.secs+' giây':''));
+  body.appendChild(h('div',{class:'meta'},dd.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),h('span',{class:'t'},'Part '+a.mode),esc(a.topic),a.wpm?a.wpm+' từ/phút':'',a.secs?a.secs+' giây':'',a.fb&&a.fbv?'JSON bản v'+a.fbv+(a.rev&&a.rev.length?' (giữ '+a.rev.length+' bản cũ)':''):''));
   body.appendChild(h('div',{class:'qq'},esc(a.q)));
   if(a.fb){body.appendChild(h('div',{class:'sc'},[['Fluency (đoán)',d.fluency],['Lexical (từ chữ)',d.lexical],['Grammar (từ chữ)',d.grammar],['Phát âm',d.nghe_am===true?d.pronunciation:null]].filter(function(x){return x[1]!=null&&x[1]!==''}).map(function(x){return h('span',null,x[0]+' '+x[1])})))}
   var chips=h('div',{class:'chips'});

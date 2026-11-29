@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.8.0 (29/11/2026)
+### Mới
+- Vòng luyện ngay trong màn Luyện nói: sau khi lưu bài chữa có nút "OK, nói lại câu này"; ô nói được xóa, nhận xét lần trước vẫn nằm bên dưới, ô dán JSON luôn hiện để cập nhật; dải "Các lần nói câu này" cho thấy điểm ước lượng từng lần.
+- Mỗi lần luyện nhớ phiên bản JSON (v1, v2, ...). Dán JSON mới khi chưa bấm Copy sẽ cập nhật lần gần nhất thành bản v mới, bản cũ được giữ (`rev`); lịch sử hiện "JSON bản vN".
+
 ## v1.7.0 (29/11/2026)
 ### Mới
 - Luyện lại: sau khi lưu bài chữa có nút "Luyện lại câu này" (nạp đúng câu và đúng Lexi cũ) và "Đã ổn, qua câu khác".
