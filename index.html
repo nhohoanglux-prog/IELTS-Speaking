@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.4.1</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.5.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1697,25 +1697,30 @@ function initVocab(R){
   (N.P2||[]).forEach(function(d){(d.voc||[]).forEach(function(v){add(v[0],v[1],v[2],v[3],'Part 2: '+(d.tag||d.title),'Part2')})});
   var h=ls('spk_hist',[]);h.forEach(function(a){((a.fb&&a.fb.tu_moi)||[]).forEach(function(v){add(v.term,v.pos,v.vi,v.vd,'Từ lần chữa bài','LanChuaBai')})});
   custom.forEach(function(v){add(v.t,v.pos,v.vi,v.ex,'Bạn tự thêm','TuThem')});
+  var us={};h.forEach(function(a){(a.hints||[]).concat((a.fb&&a.fb.lexi_dung)||[]).forEach(function(x){us[String(x).trim().toLowerCase()]=1})});
+  rows.forEach(function(r){r.used=!!us[r.t.toLowerCase()];if(r.used)r.tag+=' DaLuyen'});
   return rows;
  }
  var rows=[];
  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function clean(x){return String(x==null?'':x).replace(/[\t\r\n]+/g,' ').trim()}
- function visible(){var f=$('src').value,q=$('q').value.trim().toLowerCase();return rows.filter(function(r){return(f==='*'||r.src===f)&&(!q||(r.t+' '+r.vi+' '+r.ex).toLowerCase().indexOf(q)>=0)})}
+ function visible(){var f=$('src').value,q=$('q').value.trim().toLowerCase();return rows.filter(function(r){return(f==='*'||(f==='__used'?r.used:r.src===f))&&(!q||(r.t+' '+r.vi+' '+r.ex).toLowerCase().indexOf(q)>=0)})}
  function render(){
   rows=build();
   var cur=$('src').value||'*';var srcs=[];rows.forEach(function(r){if(srcs.indexOf(r.src)<0)srcs.push(r.src)});
   var so=$('src');so.innerHTML='';var o=document.createElement('option');o.value='*';o.textContent='Tất cả nguồn ('+rows.length+')';so.appendChild(o);
+  var nu=rows.filter(function(r){return r.used}).length;
+  if(nu){var ou=document.createElement('option');ou.value='__used';ou.textContent='✓ Đã luyện, cần học ('+nu+')';so.appendChild(ou)}
   srcs.forEach(function(s2){var op=document.createElement('option');op.value=s2;op.textContent=s2+' ('+rows.filter(function(r){return r.src===s2}).length+')';so.appendChild(op)});
-  so.value=srcs.indexOf(cur)>=0||cur==='*'?cur:'*';
+  so.value=srcs.indexOf(cur)>=0||cur==='*'||(cur==='__used'&&nu)?cur:'*';
+  var au=ls('nho_vocab_auto',{}),ch=false;rows.forEach(function(r){var k=r.t.toLowerCase();if(r.used&&!au[k]){au[k]=1;sel[k]=1;ch=true}});if(ch){lw('nho_vocab_auto',au);lw(SK,sel)}
   var tb=$('tb');tb.innerHTML='';
   visible().forEach(function(r){
    var tr=document.createElement('tr');
    var c0=document.createElement('td');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!sel[r.t.toLowerCase()];cb.setAttribute('aria-label','Chọn '+r.t);
    cb.onchange=function(){if(cb.checked)sel[r.t.toLowerCase()]=1;else delete sel[r.t.toLowerCase()];lw(SK,sel);count()};c0.appendChild(cb);tr.appendChild(c0);
    [['t',r.t],['',r.pos],['',r.vi],['ex',r.ex]].forEach(function(x){var td=document.createElement('td');if(x[0])td.className=x[0];td.textContent=x[1];tr.appendChild(td)});
-   var ts=document.createElement('td');var sp=document.createElement('span');sp.className='tag';sp.textContent=r.src;ts.appendChild(sp);tr.appendChild(ts);
+   var ts=document.createElement('td');var sp=document.createElement('span');sp.className='tag';sp.textContent=r.src+(r.used?' · ✓ đã luyện':'');ts.appendChild(sp);tr.appendChild(ts);
    tb.appendChild(tr)});
   count();
  }

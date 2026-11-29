@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.5.0 (29/11/2026)
+### Mới
+- Khi dán phản hồi của Claude vào Luyện nói, các cụm Lexi gợi ý của câu đó (và cụm Claude ghi là đã dùng) được coi là "đã luyện": tự tick sẵn trong mục Từ vựng và Anki, có bộ lọc "✓ Đã luyện, cần học", gắn thêm tag DaLuyen khi xuất Anki. Từ nào bạn bỏ tick thì lần sau không bị tick lại.
+
 ## v1.4.1 (29/11/2026)
 ### Sửa
 - Khung ghi âm hiện ngay khi bắt đầu nói, có dòng trạng thái (đang ghi, lỗi mic, không thu được âm thanh) để biết vì sao chưa có bản nghe lại; ghi theo từng giây để không mất dữ liệu.
