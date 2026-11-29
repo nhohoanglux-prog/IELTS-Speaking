@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.12.1 (29/11/2026 18:20)
+### Sửa
+- Trình phát bản ghi âm: hiện đúng tổng thời lượng, thanh chạy theo thời gian và tua được. Trước đây Chrome ghi file webm không có thông tin độ dài nên trình phát hiện 0:00 và không tua được.
+
 ## v1.12.0 (29/11/2026 18:10)
 ### Sửa
 - Mic: khi bấm dừng (hoặc Chrome tự ngắt rồi bật lại), câu đang nghe dở chưa được chốt không còn bị xóa mà được ghi vào ô chữ. Trước đây hay mất câu cuối.

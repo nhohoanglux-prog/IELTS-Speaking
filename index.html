@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.12.0</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 18:10</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.12.1</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 18:20</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1553,7 +1553,7 @@ function initCaps(){
     if(!chunks.length){$('audNote').textContent='Không thu được âm thanh (bấm Dừng quá sớm hoặc mic bị chiếm). Thử nói lại ít nhất vài giây.';return}
     var b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
     if(audURL)URL.revokeObjectURL(audURL);audURL=URL.createObjectURL(b);
-    $('aud').src=audURL;$('recBox').classList.remove('hide');
+    var au=$('aud');au.onloadedmetadata=function(){if(!isFinite(au.duration)){au.ontimeupdate=function(){au.ontimeupdate=null;au.currentTime=0};au.currentTime=1e101}};au.src=audURL;$('recBox').classList.remove('hide');
     $('audNote').textContent='Bấm nút phát ở trên để nghe lại. Bản ghi nằm trong trình duyệt, chưa gửi đi đâu; bấm Bắt đầu nói lần nữa sẽ ghi đè.';
    };
    mr.start(1000);
