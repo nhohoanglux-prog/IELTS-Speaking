@@ -31,6 +31,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 ## Luyện nói (trang tĩnh)
 - Ghi âm giọng thật bằng MediaRecorder song song với nhận diện chữ; có trình phát nghe lại và nút tải file; chọn giọng nhận diện (`spk_lang`). Chữ do Chrome nhận diện có thể sai, bản ghi là bản gốc để đối chiếu.
 - Khi dán phản hồi, các cụm Lexi gợi ý của câu (`hints`) và `lexi_dung` được coi là "đã luyện": mục Từ vựng và Anki tự tick sẵn (`nho_vocab_auto`), có bộ lọc riêng, tag DaLuyen.
+- Tab Lịch sử (v1.6): nhật ký dạng thẻ nhóm theo ngày (giờ, Part, câu hỏi, điểm, Lexi ✓/thử, đoạn nói, nhận xét mở rộng), ô thống kê đầu trang, khối MD thu gọn ở cuối.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).

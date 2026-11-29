@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.6.0 (29/11/2026)
+### Mới
+- Tab Lịch sử đổi thành nhật ký dạng thẻ: nhóm theo ngày, giờ, Part, câu hỏi, vòng điểm màu (xanh/vàng/đỏ), điểm từng tiêu chí, Lexi dùng (✓) và nên thử, đoạn bạn nói, việc tập trung lần sau; bấm để mở nhận xét đầy đủ. Có ô thống kê đầu trang.
+- Khối bản ghi nhớ MD chuyển xuống cuối, thu gọn.
+
 ## v1.5.0 (29/11/2026)
 ### Mới
 - Khi dán phản hồi của Claude vào Luyện nói, các cụm Lexi gợi ý của câu đó (và cụm Claude ghi là đã dùng) được coi là "đã luyện": tự tick sẵn trong mục Từ vựng và Anki, có bộ lọc "✓ Đã luyện, cần học", gắn thêm tag DaLuyen khi xuất Anki. Từ nào bạn bỏ tick thì lần sau không bị tick lại.

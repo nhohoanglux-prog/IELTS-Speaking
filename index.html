@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.5.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.6.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1102,6 +1102,22 @@ summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--deep)}
 .mark{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px;padding:0 2px;font-weight:600}
 .good{color:var(--green);font-weight:700;border-bottom:2px solid var(--green)}
 .hist{border-top:1px solid var(--line);padding:8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.stat b{font-size:24px;color:var(--deep,#0f7a5a)}.stat span{font-size:12px;color:var(--mute)}
+.tl{display:grid;gap:10px;margin-top:6px}
+.dayh{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.att{display:grid;grid-template-columns:auto 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-left:5px solid #f59e0b;border-radius:14px;padding:12px 14px}
+.att.hi{border-left-color:var(--green)}.att.lo{border-left-color:var(--bad)}.att.na{border-left-color:var(--line)}
+.att .av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:18px;font-weight:700;color:#fff;background:#f59e0b;align-self:start}
+.att.hi .av{background:var(--green)}.att.lo .av{background:var(--bad)}.att.na .av{background:#fff;color:var(--mute);border:1px solid var(--line);font-size:11px;text-align:center}
+.att .meta{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.att .qq{font-weight:600;margin:2px 0}
+.att .sc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.att .sc span{font-size:12px;background:var(--soft,#f8eddf);border-radius:99px;padding:2px 9px}
+.att .say{font-size:13px;color:var(--ink);background:#fafaf7;border-left:3px solid var(--line);padding:6px 10px;border-radius:6px;margin:6px 0}
+.att .focus{font-size:13px;color:var(--deep,#0f7a5a);margin:4px 0}
+.chip.ok{background:#dcf5e5;color:#0f6a3a}.chip.try{background:#fff4d6;color:#7a5a00}
 .hist .t{font-weight:600}
 pre{white-space:pre-wrap;background:#fafaf7;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;max-height:340px;overflow:auto}
 .hide{display:none}
@@ -1167,13 +1183,14 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 </div>
 
 <div id="pgH" class="hide">
-<div class="card"><b>Bộ nhớ để mang sang chat khác</b>
-<p class="note">Lịch sử lưu trong trình duyệt của máy này. Bấm Copy rồi dán vào chat Claude hoặc doc của Project để mang sang chat khác.</p>
-<div class="row"><button id="cpMd">Copy bản ghi nhớ (MD)</button><span class="note" id="cpSt"></span></div>
-<pre id="md"></pre></div>
+<div class="stats" id="stats"></div>
+<div class="card"><b>Nhật ký các lần luyện</b><p class="note">Mới nhất ở trên. Bấm "Xem nhận xét" để mở bài chữa đầy đủ. Lịch sử lưu trong trình duyệt của máy này.</p><div id="hist" class="tl"></div></div>
 <div class="card"><b>Từ mới đã gom</b><div class="chips" id="vocab"></div></div>
 <div class="card"><b>Lexi của anh Hiếu: chưa dùng thành công lần nào</b><div class="chips" id="lexLeft"></div></div>
-<div class="card"><b>Các lần luyện</b><div id="hist"></div></div>
+<details class="card"><summary>Bản ghi nhớ (MD) để mang sang chat khác</summary>
+<p class="note">Bấm Copy rồi dán vào chat Claude hoặc doc của Project.</p>
+<div class="row"><button id="cpMd">Copy bản ghi nhớ (MD)</button><span class="note" id="cpSt"></span></div>
+<pre id="md"></pre></details>
 </div>
 </div>
 </div></template>
@@ -1622,14 +1639,33 @@ function renderHist(){
  var dt=$('dots');clear(dt);var last=hist.slice(0,12).reverse();if(!last.length)dt.appendChild(h('span',{class:'note'},'Chưa có lần luyện nào.'));last.forEach(function(a,i){var av=avgOf(a.fb);dt.appendChild(h('button',{class:'dot '+lvl(av),title:a.q+(av?' · ~'+av:''),onclick:function(){$('tabH').onclick()}},av?String(av):String(i+1)))});
  var hb=$('hist');clear(hb);
  if(!hist.length)hb.appendChild(h('p',{class:'note'},'Chưa có lần luyện nào.'));
+ var lastDay='';
  hist.forEach(function(a){
-  var av=avgOf(a.fb);var det=h('details',null,h('summary',null,new Date(a.ts).toLocaleString('vi-VN')+' · Part '+a.mode+' · '+esc(a.topic)+(av?' · ~'+av:'')));
-  det.appendChild(h('div',{class:'t'},esc(a.q)));
-  det.appendChild(h('p',{class:'note'},esc(a.transcript)));
-  var box=h('div',{class:'res'});det.appendChild(box);
-  var done=false;det.addEventListener('toggle',function(){if(det.open&&!done&&a.fb){done=true;renderFb(a.fb,box,null);box.className='res'}});
-  hb.appendChild(h('div',{class:'hist'},det));
+  var av=avgOf(a.fb),dd=new Date(a.ts),day=dd.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+  if(day!==lastDay){lastDay=day;hb.appendChild(h('div',{class:'dayh'},day))}
+  var d=(a.fb&&a.fb.diem)||{};
+  var card=h('div',{class:'att '+lvl(av)});
+  card.appendChild(h('div',{class:'av'},av?String(av):'chưa chấm'));
+  var body=h('div',null);
+  body.appendChild(h('div',{class:'meta'},dd.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),h('span',{class:'t'},'Part '+a.mode),esc(a.topic),a.wpm?a.wpm+' từ/phút':'',a.secs?a.secs+' giây':''));
+  body.appendChild(h('div',{class:'qq'},esc(a.q)));
+  if(a.fb){body.appendChild(h('div',{class:'sc'},[['Fluency',d.fluency],['Lexical',d.lexical],['Grammar',d.grammar],['Phát âm*',d.pronunciation]].filter(function(x){return x[1]!=null&&x[1]!==''}).map(function(x){return h('span',null,x[0]+' '+x[1])})))}
+  var chips=h('div',{class:'chips'});
+  ((a.fb&&a.fb.lexi_dung)||[]).forEach(function(x){chips.appendChild(h('span',{class:'chip ok'},'✓ '+esc(x)))});
+  ((a.fb&&a.fb.lexi_chua_dung)||[]).forEach(function(x){chips.appendChild(h('span',{class:'chip try'},'thử: '+esc(x)))});
+  if(!chips.childNodes.length)(a.hints||[]).forEach(function(x){chips.appendChild(h('span',{class:'chip'},esc(x)))});
+  if(chips.childNodes.length)body.appendChild(chips);
+  if(a.transcript)body.appendChild(h('div',{class:'say'},esc(a.transcript.length>240?a.transcript.slice(0,240)+'…':a.transcript)));
+  if(a.fb&&a.fb.tap_trung_lan_sau)body.appendChild(h('div',{class:'focus'},'Tập trung lần sau: '+esc(a.fb.tap_trung_lan_sau)));
+  if(!a.fb)body.appendChild(h('p',{class:'note'},'Chưa dán phản hồi của Claude cho lần này.'));
+  if(a.fb){var det=h('details',null,h('summary',null,'Xem nhận xét của Claude'));var box=h('div',{class:'res'});det.appendChild(box);var done=false;det.addEventListener('toggle',function(){if(det.open&&!done){done=true;renderFb(a.fb,box,null);box.className='res'}});body.appendChild(det)}
+  card.appendChild(body);hb.appendChild(card);
  });
+ var st=$('stats');clear(st);
+ var graded=hist.filter(function(a){return a.fb}),avs=graded.map(function(a){return avgOf(a.fb)}).filter(Boolean);
+ var tot=0;hist.forEach(function(a){tot+=((a.fb&&a.fb.tu_moi)||[]).length});
+ var us={};hist.forEach(function(a){(a.hints||[]).concat((a.fb&&a.fb.lexi_dung)||[]).forEach(function(x){us[String(x).toLowerCase()]=1})});
+ [[hist.length,'lần luyện'],[avs.length?avs[0]:'-','điểm ước lượng lần gần nhất'],[avs.length?Math.round(avs.reduce(function(x,y){return x+y},0)/avs.length*2)/2:'-','điểm trung bình'],[tot,'từ mới đã gom'],[Object.keys(us).length,'cụm Lexi đã luyện']].forEach(function(x){st.appendChild(h('div',{class:'stat'},h('b',null,String(x[0])),h('span',null,x[1])))});
  var vb=$('vocab');clear(vb);var seen={};
  hist.forEach(function(a){((a.fb&&a.fb.tu_moi)||[]).forEach(function(v){var k=String(v.term).toLowerCase();if(!seen[k]){seen[k]=1;vb.appendChild(h('span',{class:'chip'},esc(v.term),h('small',null,' · '+esc(v.vi))))}})});
  if(!Object.keys(seen).length)vb.appendChild(h('span',{class:'note'},'Chưa có từ mới.'));
