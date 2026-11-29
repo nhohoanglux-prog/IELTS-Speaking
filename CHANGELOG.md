@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.16.1 (29/11/2026 19:04)
+### Sửa
+- Quy tắc "BREVITY": JSON chấm bài gọn hơn để đỡ tốn token. Không trích bảng tiêu chí IELTS trong phần ghi chú (vẫn dùng ngầm để chấm); phát âm chỉ liệt kê từ nghi vấn kèm gợi ý ngắn, không ghi % độ tin cậy; bỏ dòng độ dài bản mẫu; mỗi giải thích tối đa 12 chữ; ít mục hơn.
+
 ## v1.16.0 (29/11/2026 19:02)
 ### Mới
 - Nút **Chọn thư mục lưu** (Chrome/Edge trên máy tính): chọn một lần thư mục riêng, ví dụ "IELTS ghi âm"; từ đó "Tải file cho Claude" lưu thẳng vào thư mục đó, không còn lẫn vào Downloads. Trình duyệt có thể hỏi lại quyền một lần mỗi phiên. Không chọn hoặc trình duyệt không hỗ trợ thì vẫn tải về Downloads như cũ.
