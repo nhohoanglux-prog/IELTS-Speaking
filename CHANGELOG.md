@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.15.0 (29/11/2026 18:56)
+### Mới
+- Quy tắc chấm thêm mục "SCORING SOURCES": mọi điểm phải dựa trên bảng tiêu chí chấm Speaking chính thức của IELTS (ielts.org) và hướng dẫn của IDP, British Council; ghi rõ câu tiêu chí làm căn cứ trong `ghi_chu`; lỗi từ vựng, collocation đối chiếu Cambridge Dictionary hoặc Oxford Learner's Dictionaries. Đã cập nhật `FIXED_RULES` và `quy-tac-cham-speaking.md`.
+
 ## v1.14.2 (29/11/2026 18:46)
 ### Sửa
 - Điểm trung bình: khi chấm bằng file ghi âm (`nghe_am` true) nhưng không có điểm phát âm (`null`), trang tính phát âm thành 0 nên trung bình bị kéo xuống (5 + 5 + 4,5 + 0 → 3,5). Giờ bỏ qua điểm trống, chỉ lấy trung bình các tiêu chí có điểm, nên lần này thành 5.0. Lịch sử cũ tự tính lại.
