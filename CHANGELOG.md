@@ -1,5 +1,12 @@
 # Nhật ký phiên bản
 
+## v1.4.0 (29/11/2026)
+### Mới
+- Luyện nói: ghi âm giọng thật song song với nhận diện chữ; sau khi bấm Dừng có trình phát để nghe lại và nút "Tải file ghi âm" (.webm/.m4a) để gửi cho người khác kiểm tra.
+- Chọn giọng nhận diện (en-US, en-GB, en-AU, en-IN), nhớ lựa chọn.
+### Ghi chú
+- Chữ hiện ra do Chrome tự nhận diện (gửi âm thanh lên máy chủ Google), nên có thể sai khác so với giọng thật; bản ghi âm là bản gốc để đối chiếu.
+
 ## v1.3.0 (29/11/2026)
 ### Mới
 - Mục "Từ vựng và Anki": một bảng gom Lexi anh Hiếu, từ vựng sổ tay, từ Part 2, từ gom từ các lần chữa bài và từ tự thêm; lọc theo nguồn, tìm kiếm, chọn dòng.

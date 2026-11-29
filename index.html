@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.3.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.4.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1149,6 +1149,12 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <span class="note" id="target"></span>
 </div>
 <div class="partial" id="partial"></div>
+<div id="recBox" class="hide" style="margin:6px 0 10px;padding:10px 12px;border:1.5px solid var(--line,#e5d9c8);border-radius:12px;background:#fff">
+<div class="lab" style="margin:0 0 6px">Bản ghi âm giọng của bạn (nghe lại để so với chữ bên dưới)</div>
+<audio id="aud" controls style="width:100%"></audio>
+<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="ghost" id="audDl">Tải file ghi âm</button><span class="note" id="audNote"></span></div>
+</div>
+<div style="margin:2px 0 8px;font-size:13px;color:var(--mute)">Giọng nhận diện: <select id="srLang"><option value="en-US">Anh-Mỹ (en-US)</option><option value="en-GB">Anh-Anh (en-GB)</option><option value="en-AU">Anh-Úc (en-AU)</option><option value="en-IN">Anh-Ấn (en-IN)</option></select> · Chữ do Chrome tự nhận diện nên có thể sai, hãy nghe lại bản ghi và sửa tay nếu cần.</div>
 <div class="lab">Bản chữ của bạn (có thể gõ hoặc sửa tay)</div>
 <textarea id="tx" placeholder="Nói bằng mic (Chrome), hoặc gõ / dùng micro bàn phím điện thoại. Sau đó bấm Copy gửi Claude chữa."></textarea>
 <div class="row" style="margin-top:8px"><button id="grade">Copy gửi Claude chữa</button><button class="ghost" id="clear">Làm lại</button><span class="note" id="status"></span></div>
@@ -1502,13 +1508,37 @@ $('mic').onclick=function(){
 function initCaps(){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){showNoMic();loadHist();return}
- var rec=null,want=false;
- dict={start:function(){want=true;rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+ var rec=null,want=false,mr=null,chunks=[],stream=null,audURL=null,audExt='webm';
+ try{var sl=localStorage.getItem('spk_lang');if(sl)$('srLang').value=sl}catch(e){}
+ $('srLang').onchange=function(){try{localStorage.setItem('spk_lang',$('srLang').value)}catch(e){}};
+ function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('audNote').textContent='Trình duyệt này không ghi âm được.';return}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(st){
+   if(!want){st.getTracks().forEach(function(t){t.stop()});return}
+   stream=st;chunks=[];
+   var mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
+   try{mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st)}catch(e){return}
+   audExt=/mp4/.test(mr.mimeType)?'m4a':'webm';
+   mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+   mr.onstop=function(){
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+    if(!chunks.length)return;
+    var b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+    if(audURL)URL.revokeObjectURL(audURL);audURL=URL.createObjectURL(b);
+    $('aud').src=audURL;$('recBox').classList.remove('hide');
+    $('audNote').textContent='Bản ghi nằm trong trình duyệt, chưa gửi đi đâu. Bấm Bắt đầu nói lần nữa sẽ ghi đè bản này.';
+   };
+   mr.start();
+  }).catch(function(){$('audNote').textContent='Không ghi âm được (chưa cho phép mic).'})
+ }
+ function stopRec(){try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){}}
+ $('audDl').onclick=function(){if(!audURL)return;var a=document.createElement('a');a.href=audURL;var d=new Date();a.download='ghi-am-'+d.toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+audExt;document.body.appendChild(a);a.click();a.remove()};
+ dict={start:function(){want=true;rec=new SR();rec.lang=$('srLang').value;rec.continuous=true;rec.interimResults=true;
    rec.onresult=function(ev){var part='';for(var i=ev.resultIndex;i<ev.results.length;i++){var r=ev.results[i];if(r.isFinal)appendTx(r[0].transcript.trim());else part+=r[0].transcript}$('partial').textContent=part};
-   rec.onend=function(){if(want){try{rec.start()}catch(e){want=false;setListening(false)}}else setListening(false)};
-   rec.onerror=function(e){if(e.error==='not-allowed'){want=false;$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt chưa cho dùng mic. Bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép, hoặc gõ / dùng micro bàn phím.'}};
-   rec.start();setListening(true);return Promise.resolve()},
-  stop:function(){want=false;try{rec&&rec.stop()}catch(e){}$('partial').textContent='';setListening(false);return Promise.resolve()}};
+   rec.onend=function(){if(want){try{rec.start()}catch(e){want=false;setListening(false);stopRec()}}else setListening(false)};
+   rec.onerror=function(e){if(e.error==='not-allowed'){want=false;stopRec();$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt chưa cho dùng mic. Bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép, hoặc gõ / dùng micro bàn phím.'}};
+   rec.start();startRec();setListening(true);return Promise.resolve()},
+  stop:function(){want=false;try{rec&&rec.stop()}catch(e){}stopRec();$('partial').textContent='';setListening(false);return Promise.resolve()}};
  $('mic').className='rec';loadHist();
 }
 function showNoMic(){$('mic').onclick=function(){$('micWarn').style.display='';};$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt này chưa nhận giọng nói (dùng Chrome để có mic). Bạn gõ vào ô bên dưới, hoặc bấm micro trên bàn phím điện thoại để đọc rồi chữa bài.'}
