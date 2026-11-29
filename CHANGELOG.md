@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.9.0 (29/11/2026)
+### Mới
+- Tải lại trang không mất phiên luyện: câu hỏi, Lexi, chữ đang nói/gõ, bài chờ dán JSON và kết quả chữa gần nhất được khôi phục (`spk_session`).
+- Bấm chấm tròn trong "Lần luyện gần đây" hoặc nút "Mở lại trong phòng luyện" ở Lịch sử để mở lại đúng lần đó (câu hỏi, chữ đã nói, nhận xét) và luyện tiếp.
+
 ## v1.8.0 (29/11/2026)
 ### Mới
 - Vòng luyện ngay trong màn Luyện nói: sau khi lưu bài chữa có nút "OK, nói lại câu này"; ô nói được xóa, nhận xét lần trước vẫn nằm bên dưới, ô dán JSON luôn hiện để cập nhật; dải "Các lần nói câu này" cho thấy điểm ước lượng từng lần.

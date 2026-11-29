@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.8.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.9.0</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1528,7 +1528,7 @@ $('mic').onclick=function(){
 };
 function initCaps(){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){showNoMic();loadHist();return}
+ if(!SR){showNoMic();loadHist();restoreSession();return}
  var rec=null,want=false,mr=null,chunks=[],stream=null,audURL=null,audExt='webm';
  try{var sl=localStorage.getItem('spk_lang');if(sl)$('srLang').value=sl}catch(e){}
  $('srLang').onchange=function(){try{localStorage.setItem('spk_lang',$('srLang').value)}catch(e){}};
@@ -1561,7 +1561,7 @@ function initCaps(){
    rec.onerror=function(e){if(e.error==='not-allowed'){want=false;stopRec();$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt chưa cho dùng mic. Bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép, hoặc gõ / dùng micro bàn phím.'}};
    rec.start();startRec();setListening(true);return Promise.resolve()},
   stop:function(){want=false;try{rec&&rec.stop()}catch(e){}stopRec();$('partial').textContent='';setListening(false);return Promise.resolve()}};
- $('mic').className='rec';loadHist();
+ $('mic').className='rec';loadHist();restoreSession();
 }
 function showNoMic(){$('mic').onclick=function(){$('micWarn').style.display='';};$('micWarn').style.display='';$('micWarn').textContent='Trình duyệt này chưa nhận giọng nói (dùng Chrome để có mic). Bạn gõ vào ô bên dưới, hoặc bấm micro trên bàn phím điện thoại để đọc rồi chữa bài.'}
 function esc(s){return String(s==null?'':s)}
@@ -1617,7 +1617,36 @@ async function save(a){
 var DONE_K='spk_done';
 function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_K)||'{}')}catch(e){return {}}}
 function setDone(q,on){var m=doneMap();if(on)m[q]=Date.now();else delete m[q];try{localStorage.setItem(DONE_K,JSON.stringify(m))}catch(e){}}
-function updateTrail(){
+var SESS_K='spk_session';
+function saveSess(){if(!cur)return;try{localStorage.setItem(SESS_K,JSON.stringify({mode:cur.mode,topic:cur.topic,q:cur.q,hints:cur.hints.map(function(x){return x[0]}),tx:$('tx').value,secs:secs,pending:pending}))}catch(e){}}
+function openCur(sp){
+ setMode(sp.mode);
+ if(sp.mode===1){topicSel.value=sp.topic;if(topicSel.value!==sp.topic){var t2=Object.keys(TOPICS).filter(function(k){return TOPICS[k].indexOf(sp.q)>=0})[0];if(t2)topicSel.value=t2}draw(sp.q,hintPairs(sp.hints))}
+ else{var d=P2.filter(function(x){return (x.tag||x.title)===sp.topic||x.title===sp.q})[0];if(d)topicSel.value=d.id;draw()}
+}
+function showLatestResult(){
+ var at=attemptsOf(cur.q).filter(function(x){return x.fb})[0];
+ if(at){renderFb(at.fb,$('res'),at.wpm?('Bạn nói khoảng '+at.wpm+' từ/phút.'):null);$('res').appendChild(actionRow(at))}
+}
+function openAttempt(a){
+ openCur({mode:a.mode,topic:a.topic,q:a.q,hints:a.hints});
+ $('tx').value=a.transcript||'';
+ pending=null;$('pasteBox').className='';$('pasteSt').textContent='';
+ if(a.fb){renderFb(a.fb,$('res'),a.wpm?('Bạn nói khoảng '+a.wpm+' từ/phút.'):null);$('res').appendChild(actionRow(a))}
+ $('status').textContent='Đã mở lại lần luyện lúc '+new Date(a.ts).toLocaleString('vi-VN')+'. Bấm "OK, nói lại câu này" để luyện tiếp hoặc dán JSON mới để cập nhật.';
+ saveSess();$('tabP').click();
+}
+function restoreSession(){
+ var sp=null;try{sp=JSON.parse(localStorage.getItem(SESS_K)||'null')}catch(e){}
+ if(!sp||!sp.q)return;
+ openCur(sp);
+ $('tx').value=sp.tx||'';secs=sp.secs||0;
+ if(sp.pending){pending=sp.pending;$('pasteBox').className=''}
+ else if(attemptsOf(sp.q).length){$('pasteBox').className=''}
+ showLatestResult();
+ $('status').textContent='Đã khôi phục phiên luyện trước khi bạn tải lại trang.';
+}
+function updateTrail(){saveSess();
  var t=$('trail');if(!t)return;clear(t);if(!cur)return;
  var at=attemptsOf(cur.q).slice().reverse();
  if(!at.length)return;
@@ -1625,6 +1654,7 @@ function updateTrail(){
  at.forEach(function(a,i){var v=avgOf(a.fb);t.appendChild(h('span',{class:'lv '+lvl(v)},'Lần '+(i+1)+(v?': '+v:': chưa chấm')))});
  t.appendChild(h('span',{class:'note'},'(điểm ước lượng từ chữ)'));
 }
+$('tx').addEventListener('input',function(){saveSess()});
 function redoSame(){
  if(!cur)return;
  if(listening&&dict)dict.stop();
@@ -1662,7 +1692,7 @@ $('grade').onclick=function(){
  var wpm=usedSecs&&secs>3?Math.round(words/(secs/60)):null;
  pending={id:'a'+Date.now(),ts:Date.now(),mode:cur.mode,topic:cur.topic,q:cur.q,hints:cur.hints.map(function(x){return x[0]}),transcript:tx,secs:usedSecs?secs:null,wpm:wpm};
  copyText(buildPrompt(tx,wpm),function(ok){$('status').textContent=ok?'Đã copy. Dán vào chat Claude trong Project IELTS, rồi dán phản hồi vào ô bên dưới để lưu.':'Không copy được, hãy thử lại.'});
- $('pasteBox').className='';
+ $('pasteBox').className='';saveSess();
 };
 var pending=null;
 function copyText(t,cb){try{navigator.clipboard.writeText(t).then(function(){cb(true)},function(){fb()})}catch(e){fb()}
@@ -1685,7 +1715,7 @@ function loadHist(){
 }
 function localLoad(){try{hist=JSON.parse(localStorage.getItem('spk_hist')||'[]')}catch(e){hist=[]}renderHist()}
 function renderHist(){
- var dt=$('dots');clear(dt);var last=hist.slice(0,12).reverse();if(!last.length)dt.appendChild(h('span',{class:'note'},'Chưa có lần luyện nào.'));last.forEach(function(a,i){var av=avgOf(a.fb);dt.appendChild(h('button',{class:'dot '+lvl(av),title:a.q+(av?' · ~'+av:''),onclick:function(){$('tabH').onclick()}},av?String(av):String(i+1)))});
+ var dt=$('dots');clear(dt);var last=hist.slice(0,12).reverse();if(!last.length)dt.appendChild(h('span',{class:'note'},'Chưa có lần luyện nào.'));last.forEach(function(a,i){var av=avgOf(a.fb);dt.appendChild(h('button',{class:'dot '+lvl(av),title:a.q+(av?' · ~'+av:'')+' · bấm để mở lại',onclick:function(){openAttempt(a)}},av?String(av):String(i+1)))});
  var hb=$('hist');clear(hb);
  if(!hist.length)hb.appendChild(h('p',{class:'note'},'Chưa có lần luyện nào.'));
  var dm=doneMap(),byQ={},order=[];
@@ -1725,6 +1755,7 @@ function renderHist(){
   if(a.transcript)body.appendChild(h('div',{class:'say'},esc(a.transcript.length>240?a.transcript.slice(0,240)+'…':a.transcript)));
   if(a.fb&&a.fb.tap_trung_lan_sau)body.appendChild(h('div',{class:'focus'},'Tập trung lần sau: '+esc(a.fb.tap_trung_lan_sau)));
   if(!a.fb)body.appendChild(h('p',{class:'note'},'Chưa dán phản hồi của Claude cho lần này.'));
+  body.appendChild(h('div',{class:'row',style:'margin:6px 0'},h('button',{class:'ghost',onclick:function(){openAttempt(a)}},'Mở lại trong phòng luyện')));
   if(a.fb){var det=h('details',null,h('summary',null,'Xem nhận xét của Claude'));var box=h('div',{class:'res'});det.appendChild(box);var done=false;det.addEventListener('toggle',function(){if(det.open&&!done){done=true;renderFb(a.fb,box,null);box.className='res'}});body.appendChild(det)}
   card.appendChild(body);hb.appendChild(card);
  });
