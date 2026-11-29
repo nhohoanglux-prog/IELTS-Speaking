@@ -37,6 +37,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Vòng luyện (v1.8): `redoSame()` giữ nhận xét cũ, xóa ô nói; mỗi lần Copy tạo `pending` mới (lần nói mới); dán JSON không có `pending` thì cập nhật lần gần nhất: `fbv` (số bản), `rev` (bản cũ). `updateTrail()` hiện điểm các lần.
 - Khôi phục phiên (v1.9): `saveSess()` ghi `spk_session` (câu, Lexi, chữ, pending); `restoreSession()` chạy sau `loadHist()`; `openAttempt(a)` mở lại một lần luyện từ chấm tròn hoặc Lịch sử.
 - Lặp lại ngắt quãng (v1.10): `spk_sr` {câu: {step, due, log}}, mốc `INTV=[1,3,7,14,30]` ngày; `srEnsure` khi lưu lần chữa đầu, `srRate` khi Phúc tự đánh giá; banner `#srBan`. Từ vựng thì Anki lo lịch ôn riêng.
+- Quy tắc cố định (v1.11): hằng `FIXED_RULES` trong index.html và file `quy-tac-cham-speaking.md` (giữ hai nơi khớp nhau). Phúc dán vào Instructions của Project; ô "Prompt gọn" (`spk_compact`) gửi bản ngắn dựa vào đó. Khi đổi quy tắc anh Hiếu phải sửa cả `RULES`, `FIXED_RULES` và file này.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).

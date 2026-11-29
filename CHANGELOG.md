@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.11.0 (29/11/2026 17:48)
+### Mới
+- Khối "Quy tắc cố định" (tiếng Anh cho đỡ tốn token, có nút Copy) để dán một lần vào Instructions của Project; cũng lưu trong repo ở `quy-tac-cham-speaking.md`.
+- Ô chọn "Prompt gọn": prompt gửi Claude chỉ còn câu hỏi, gợi ý, bài nói, thời lượng (khoảng 415 ký tự thay vì 3.600), dựa vào quy tắc cố định trong Project. Nếu Claude không thấy quy tắc sẽ báo ngay.
+
 ## v1.10.0 (29/11/2026 17:41)
 ### Mới
 - Lặp lại ngắt quãng cho các câu đã chữa: lịch ôn 1 - 3 - 7 - 14 - 30 ngày (`spk_sr`). Tab Lịch sử hiện hạn ôn từng câu, sắp theo hạn; tự đánh giá Nhớ rõ (sang mốc kế), Hơi quên (ôn lại sau khoảng nửa mốc), Quên (về 1 ngày). Banner trong Luyện nói báo số câu đến hạn hôm nay và nút Ôn câu đầu tiên.

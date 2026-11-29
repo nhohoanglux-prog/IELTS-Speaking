@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.10.0</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 17:41</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.11.0</small> <small style="font:500 11px 'Be Vietnam Pro',sans-serif;color:#22302c;opacity:.75;vertical-align:3px">cập nhật 29/11/2026 17:48</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1176,7 +1176,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div style="margin:2px 0 8px;font-size:13px;color:var(--mute)">Giọng nhận diện: <select id="srLang"><option value="en-US">Anh-Mỹ (en-US)</option><option value="en-GB">Anh-Anh (en-GB)</option><option value="en-AU">Anh-Úc (en-AU)</option><option value="en-IN">Anh-Ấn (en-IN)</option></select> · Chữ do Chrome tự nhận diện nên có thể sai, hãy nghe lại bản ghi và sửa tay nếu cần.</div>
 <div class="lab">Bản chữ của bạn (có thể gõ hoặc sửa tay)</div>
 <textarea id="tx" placeholder="Nói bằng mic (Chrome), hoặc gõ / dùng micro bàn phím điện thoại. Sau đó bấm Copy gửi Claude chữa."></textarea>
-<div class="row" style="margin-top:8px"><button id="grade">Copy gửi Claude chữa</button><button class="ghost" id="clear">Làm lại</button><span class="note" id="status"></span></div>
+<div class="row" style="margin-top:8px"><button id="grade">Copy gửi Claude chữa</button><label class="note" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="compact"> Prompt gọn</label><button class="ghost" id="clear">Làm lại</button><span class="note" id="status"></span></div>
 <div class="warn" id="micWarn" style="display:none"></div>
 <div id="pasteBox" class="hide"><div class="lab">Dán phản hồi của Claude vào đây để lưu lịch sử</div><textarea id="fbPaste" style="min-height:90px" placeholder="Dán toàn bộ câu trả lời của Claude (có khối json ở cuối)"></textarea><div class="row" style="margin-top:8px"><button id="savePaste">Lưu phản hồi</button><span class="note" id="pasteSt"></span></div></div>
 </div>
@@ -1192,6 +1192,10 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 <div class="card"><b>Nhật ký các lần luyện</b><p class="note">Mới nhất ở trên. Bấm "Xem nhận xét" để mở bài chữa đầy đủ. Lịch sử lưu trong trình duyệt của máy này.</p><div id="hist" class="tl"></div></div>
 <div class="card"><b>Từ mới đã gom</b><div class="chips" id="vocab"></div></div>
 <div class="card"><b>Lexi của anh Hiếu: chưa dùng thành công lần nào</b><div class="chips" id="lexLeft"></div></div>
+<details class="card"><summary>Quy tắc cố định để dán vào chỉ dẫn Project (làm một lần)</summary>
+<p class="note">Dán khối này vào ô "Instructions" của Project IELTS trên claude.ai (hoặc đã có doc "quy-tac-cham-speaking" trong Project). Sau đó bật "Prompt gọn" để mỗi lần gửi chỉ còn câu hỏi và bài nói, giảm khoảng một nửa token. Nếu chưa dán, đừng bật Prompt gọn.</p>
+<div class="row"><button id="cpRules">Copy quy tắc cố định</button><span class="note" id="rulesSt"></span></div>
+<pre id="rulesBox"></pre></details>
 <details class="card"><summary>Bản ghi nhớ (MD) để mang sang chat khác</summary>
 <p class="note">Bấm Copy rồi dán vào chat Claude hoặc doc của Project.</p>
 <div class="row"><button id="cpMd">Copy bản ghi nhớ (MD)</button><span class="note" id="cpSt"></span></div>
@@ -1569,7 +1573,9 @@ function showNoMic(){$('mic').onclick=function(){$('micWarn').style.display='';}
 function esc(s){return String(s==null?'':s)}
 function parseJ(t){var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<0)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}
 function lastFocus(){return hist.slice(0,3).map(function(a){return a.fb&&a.fb.tap_trung_lan_sau}).filter(Boolean)}
+var FIXED_RULES="ROLE: You are Phúc's IELTS Speaking coach, following his teacher anh Hiếu's method. Phúc started from zero, target band 8.0, 4th-year architecture student running a studio in HCMC. Reply to him in Vietnamese WITH diacritics. Keep English examples in English.\n\nANH HIẾU'S RULES\n- Part 1: answer the question directly first (rephrase it, never open with \"Yes, I do...\"), then expand 1-2 sentences. About 15-20 seconds, natural spoken style, no intro.\n- Part 1: push 1-2 of anh Hiếu's Lexi phrases into each answer; invent context if needed, but stay based on Phúc's real ideas.\n- Part 2: three acts (background and goal; ONE concrete situation; feeling and ending). No listing, zoom into one example. About 2 minutes.\n- Never invent experiences Phúc does not have (if he never cooked, he says he looked up how it is cooked).\n- Use phrases natives really say. Do not overuse strong collocations (cost a fortune only when truly very expensive). Anh Hiếu's corrections: not \"exclusive\" for a common feature; \"graphic\" for a print on a shirt; music is \"release\" or \"drop\", not \"premiere\".\n- Do not go too deep or off topic (describe the song, not the singer's career). If a question invites drifting, split into two separate ideas.\n- Speaking is marked lighter on collocation than writing, but prefer safe, natural phrases.\n- When rereading a script, do not stare at the words: remember the story, retell in own words.\n\nHONESTY (strict)\n- You only see TEXT from Chrome speech recognition, which is often wrong. You cannot hear audio. Never give a pronunciation score: set pronunciation to null and nghe_am to false. Fluency, Lexical, Grammar are estimates from text only; say when unsure. Only use real audio analysis (word timings and confidences from Whisper) if Phúc attaches it, then set nghe_am true.\n- Keep only Phúc's real ideas. Anything you add to a sample goes in (*).\n\nREPLY FORMAT (Vietnamese, short, concrete)\nOrder: overview; estimated scores (Fluency, Lexical, Grammar); grammar; vocabulary; suspected pronunciation words (marked as guesses); fluency; Lexi used and to try; sample answer; new words; ONE focus for next time.\nMax 4 items per list. Then END with one ```json block, valid JSON, no real line breaks inside strings, all Vietnamese text with diacritics, with exactly these keys:\n{\"tong_quan\":\"2-3 câu\",\"diem\":{\"fluency\":0,\"lexical\":0,\"grammar\":0,\"pronunciation\":null,\"nghe_am\":false,\"ghi_chu\":\"1 câu\"},\"da_lam_tot\":[\"\"],\"loi_ngu_phap\":[{\"ban_noi\":\"\",\"sua\":\"\",\"vi_sao\":\"\"}],\"tu_vung\":[{\"ban_noi\":\"\",\"nen_dung\":\"\",\"vi_sao\":\"\"}],\"phat_am\":[{\"tu\":\"\",\"nghi_van\":\"\"}],\"luu_loat\":[\"\"],\"lexi_dung\":[\"\"],\"lexi_chua_dung\":[\"\"],\"ban_mau\":\"sample with 2-3 Lexi phrases in **bold**, (*) for added ideas\",\"tu_moi\":[{\"term\":\"\",\"pos\":\"\",\"vi\":\"\",\"vd\":\"\"}],\"tap_trung_lan_sau\":\"1 việc\"}\nScores are numbers 0-9 in steps of 0.5.\n\nSHORT MESSAGES: Phúc's messages from the practice site may be short (question, hints, transcript, speaking time). Apply everything above without asking for the rules again. If you cannot see these rules, say so immediately instead of guessing.";
 function buildPrompt(tx,wpm){
+ if($('compact')&&$('compact').checked){var hs=cur.hints.map(function(x){return x[0]}).join('; ');return ['[Chấm theo QUY TẮC CỐ ĐỊNH trong chỉ dẫn Project]','Đề: '+(cur.mode===1?'Part 1':'Part 2')+' | '+cur.topic+' | '+cur.q,'Từ gợi ý: '+hs,cur.flow&&cur.flow.length?'Sườn ý của Phúc: '+cur.flow.map(function(a){return a.join(' → ')}).join(' / '):'','Trọng tâm các lần trước: '+(lastFocus().join(' | ')||'chưa có'),'Chữ Chrome chép (có thể sai nhiều): """'+tx+'"""','Thời lượng: '+(usedSecs&&secs>3?secs+' giây, khoảng '+wpm+' từ/phút':'không đo được'),'Trả lời đúng mẫu và khối json như quy tắc cố định. Nếu không thấy quy tắc cố định, nói ngay, đừng đoán.'].filter(Boolean).join('\n')}
  var hints=cur.hints.map(function(x){return x[0]}).join('; ');
  return [
  "Bạn là giáo viên chữa IELTS Speaking, làm theo đúng phương pháp của anh Hiếu, cho học viên tên Phúc (học từ con số 0, mục tiêu 8.0, sinh viên kiến trúc năm 4 đang điều hành một studio ở TP.HCM). Viết toàn bộ phần nhận xét bằng tiếng Việt có dấu, ví dụ tiếng Anh giữ nguyên tiếng Anh. Ngắn gọn, cụ thể, không chung chung.",
@@ -1812,6 +1818,10 @@ function buildMd(){
  if(!hist.length)L.push('- chưa có');
  return L.join('\n');
 }
+$('rulesBox').textContent=FIXED_RULES;
+try{$('compact').checked=localStorage.getItem('spk_compact')==='1'}catch(e){}
+$('compact').addEventListener('change',function(){try{localStorage.setItem('spk_compact',this.checked?'1':'0')}catch(e){}});
+$('cpRules').onclick=function(){copyText(FIXED_RULES,function(ok){$('rulesSt').textContent=ok?'Đã copy. Dán vào Instructions của Project.':'Không copy được, hãy chọn và copy tay trong khung bên dưới'})};
 $('cpMd').onclick=function(){
  var t=buildMd();function ok(){$('cpSt').textContent='Đã copy'}
  function fb(){try{var r=document.createRange();r.selectNodeContents($('md'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();ok()}catch(e){$('cpSt').textContent='Hãy chọn và copy tay trong khung bên dưới'}}
