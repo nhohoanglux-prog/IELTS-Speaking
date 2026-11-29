@@ -25,7 +25,7 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.6.0</small></div>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.6.1</small></div>
 <nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
@@ -1574,9 +1574,9 @@ function buildPrompt(tx,wpm){
  "Trọng tâm các lần trước: "+(lastFocus().join(" | ")||"chưa có"),
  "Bản chữ do nhận diện giọng nói hoặc gõ tay (có thể có lỗi nhận diện): \"\"\""+tx+"\"\"\"",
  "Thời lượng nói: "+(usedSecs&&secs>3?secs+" giây, khoảng "+wpm+" từ/phút":"không đo được"),
- "Quan trọng và trung thực: bạn chỉ thấy văn bản, KHÔNG nghe được âm thanh, nên không đánh giá được ngữ điệu hay trọng âm. Với phát âm, chỉ nêu những từ có vẻ bị nhận diện sai (nghi phát âm chưa rõ) hoặc từ dễ sai thường gặp của người Việt, ghi rõ là suy đoán. Fluency chỉ dựa vào lặp từ, ngập ngừng, độ dài, tốc độ. Điểm là ước lượng từ văn bản.",
+ "Quan trọng và trung thực: bạn chỉ thấy văn bản, KHÔNG nghe được âm thanh, nên không đánh giá được ngữ điệu hay trọng âm. Với phát âm, chỉ nêu những từ có vẻ bị nhận diện sai (nghi phát âm chưa rõ) hoặc từ dễ sai thường gặp của người Việt, ghi rõ là suy đoán. Fluency chỉ dựa vào lặp từ, ngập ngừng, độ dài, tốc độ. Điểm là ước lượng từ văn bản. TUYỆT ĐỐI không chấm điểm phát âm khi chưa có dữ liệu phân tích âm thanh: đặt pronunciation là null và nghe_am là false trong khối json; fluency chỉ là ước lượng thấp; nếu không có cơ sở cho một điểm thì ghi rõ không chắc. Chỉ khi Phúc kèm kết quả phân tích âm thanh thật (có thời gian từng từ, độ tin cậy từng từ) thì mới dùng nó và đặt nghe_am là true.",
  "Chỉ giữ ý thật của Phúc, không bịa thêm chuyện cho bản mẫu; phần bạn tự thêm cho đủ ý thì đặt trong dấu (*).",
- "Trả lời bằng tiếng Việt có dấu, dễ đọc, theo thứ tự: tổng quan; điểm ước lượng 4 tiêu chí; ngữ pháp; từ vựng; phát âm (suy đoán); độ trôi chảy; Lexi đã dùng và nên thử; bản nói mẫu; từ mới; 1 việc tập trung lần sau. CUỐI CÙNG thêm một khối ```json (để Phúc dán lại vào trang lưu lịch sử) đúng các khóa sau:\n{\"tong_quan\":\"2-3 câu\",\"diem\":{\"fluency\":0,\"lexical\":0,\"grammar\":0,\"pronunciation\":0,\"ghi_chu\":\"1 câu\"},\"da_lam_tot\":[\"...\"],\"loi_ngu_phap\":[{\"ban_noi\":\"\",\"sua\":\"\",\"vi_sao\":\"\"}],\"tu_vung\":[{\"ban_noi\":\"\",\"nen_dung\":\"\",\"vi_sao\":\"\"}],\"phat_am\":[{\"tu\":\"\",\"nghi_van\":\"\"}],\"luu_loat\":[\"...\"],\"lexi_dung\":[\"cụm đã dùng đúng trong bài\"],\"lexi_chua_dung\":[\"cụm nên thử dùng lần sau\"],\"ban_mau\":\"bản nói mẫu giữ ý của Phúc, câu ngắn, tự nhiên, có 2-3 cụm gợi ý (in đậm bằng **)\",\"tu_moi\":[{\"term\":\"\",\"pos\":\"\",\"vi\":\"\",\"vd\":\"\"}],\"tap_trung_lan_sau\":\"đúng 1 việc cần luyện\"}",
+ "Trả lời bằng tiếng Việt có dấu, dễ đọc, theo thứ tự: tổng quan; điểm ước lượng 4 tiêu chí; ngữ pháp; từ vựng; phát âm (suy đoán); độ trôi chảy; Lexi đã dùng và nên thử; bản nói mẫu; từ mới; 1 việc tập trung lần sau. CUỐI CÙNG thêm một khối ```json (để Phúc dán lại vào trang lưu lịch sử) đúng các khóa sau:\n{\"tong_quan\":\"2-3 câu\",\"diem\":{\"fluency\":0,\"lexical\":0,\"grammar\":0,\"pronunciation\":null,\"nghe_am\":false,\"ghi_chu\":\"1 câu\"},\"da_lam_tot\":[\"...\"],\"loi_ngu_phap\":[{\"ban_noi\":\"\",\"sua\":\"\",\"vi_sao\":\"\"}],\"tu_vung\":[{\"ban_noi\":\"\",\"nen_dung\":\"\",\"vi_sao\":\"\"}],\"phat_am\":[{\"tu\":\"\",\"nghi_van\":\"\"}],\"luu_loat\":[\"...\"],\"lexi_dung\":[\"cụm đã dùng đúng trong bài\"],\"lexi_chua_dung\":[\"cụm nên thử dùng lần sau\"],\"ban_mau\":\"bản nói mẫu giữ ý của Phúc, câu ngắn, tự nhiên, có 2-3 cụm gợi ý (in đậm bằng **)\",\"tu_moi\":[{\"term\":\"\",\"pos\":\"\",\"vi\":\"\",\"vd\":\"\"}],\"tap_trung_lan_sau\":\"đúng 1 việc cần luyện\"}",
  "Điểm là số từ 0 đến 9, bước 0.5. Mỗi mảng tối đa 4 mục, chọn mục quan trọng nhất. Không dùng dấu xuống dòng thật trong giá trị chuỗi."
  ].filter(Boolean).join("\n\n");
 }
@@ -1584,11 +1584,11 @@ function boldify(txt,parent){var parts=esc(txt).split('**');parts.forEach(functi
 function list(items,fn){return h('ul',null,(items||[]).map(function(x){return h('li',null,fn(x))}))}
 function renderFb(fb,into,meta){
  clear(into);into.className='card res';
- var d=fb.diem||{};var vals=[d.fluency,d.lexical,d.grammar,d.pronunciation].map(Number).filter(function(x){return !isNaN(x)});
+ var d=fb.diem||{};var vals=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).map(Number).filter(function(x){return !isNaN(x)});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length*2)/2:'-';
  into.appendChild(h('b',null,'Kết quả chữa bài'));
  into.appendChild(h('p',null,esc(fb.tong_quan)));
- into.appendChild(h('div',{class:'bands'},[['Fluency',d.fluency],['Lexical',d.lexical],['Grammar',d.grammar],['Phát âm*',d.pronunciation],['Trung bình',avg]].map(function(x,i){return h('div',{class:'band '+lvl(x[1])+(i===4?' avg':'')},h('b',null,esc(x[1])),h('span',null,x[0]))})));
+ into.appendChild(h('div',{class:'bands'},[['Fluency (ước lượng thấp, chưa nghe)',d.fluency],['Lexical (ước lượng từ chữ)',d.lexical],['Grammar (ước lượng từ chữ)',d.grammar],[d.nghe_am===true?'Phát âm (có phân tích âm thanh)':'Phát âm: không chấm được, chưa nghe giọng',d.nghe_am===true?d.pronunciation:'?'],['Trung bình (chỉ phần có cơ sở)',avg]].map(function(x,i){return h('div',{class:'band '+lvl(x[1])+(i===4?' avg':''),style:'max-width:120px;text-align:center'},h('b',null,esc(x[1])),h('span',null,x[0]))})));
  into.appendChild(h('p',{class:'note'},esc(d.ghi_chu)+' (Điểm là ước lượng từ văn bản, không nghe được âm thanh. *Phát âm chỉ là suy đoán từ chỗ nhận diện sai.)'));
  if(meta)into.appendChild(h('p',{class:'note'},meta));
  if((fb.da_lam_tot||[]).length){into.appendChild(h('h3',null,'Làm tốt'));into.appendChild(list(fb.da_lam_tot,function(x){return esc(x)}))}
@@ -1603,7 +1603,7 @@ function renderFb(fb,into,meta){
  if(fb.tap_trung_lan_sau){into.appendChild(h('h3',null,'Tập trung lần sau'));into.appendChild(h('p',null,esc(fb.tap_trung_lan_sau)))}
 }
 function lvl(v){v=Number(v);return isNaN(v)?'na':v>=6.5?'hi':v<5.5?'lo':'mid'}
-function avgOf(fb){var d=(fb&&fb.diem)||{};var v=[d.fluency,d.lexical,d.grammar,d.pronunciation].map(Number).filter(function(x){return !isNaN(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*2)/2:null}
+function avgOf(fb){var d=(fb&&fb.diem)||{};var v=[d.fluency,d.lexical,d.grammar].concat(d.nghe_am===true?[d.pronunciation]:[]).map(Number).filter(function(x){return !isNaN(x)});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length*2)/2:null}
 async function save(a){
  var plain=JSON.parse(JSON.stringify(a));
  hist=[plain].concat(hist.filter(function(x){return x.id!==a.id}));
@@ -1649,7 +1649,7 @@ function renderHist(){
   var body=h('div',null);
   body.appendChild(h('div',{class:'meta'},dd.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),h('span',{class:'t'},'Part '+a.mode),esc(a.topic),a.wpm?a.wpm+' từ/phút':'',a.secs?a.secs+' giây':''));
   body.appendChild(h('div',{class:'qq'},esc(a.q)));
-  if(a.fb){body.appendChild(h('div',{class:'sc'},[['Fluency',d.fluency],['Lexical',d.lexical],['Grammar',d.grammar],['Phát âm*',d.pronunciation]].filter(function(x){return x[1]!=null&&x[1]!==''}).map(function(x){return h('span',null,x[0]+' '+x[1])})))}
+  if(a.fb){body.appendChild(h('div',{class:'sc'},[['Fluency (đoán)',d.fluency],['Lexical (từ chữ)',d.lexical],['Grammar (từ chữ)',d.grammar],['Phát âm',d.nghe_am===true?d.pronunciation:null]].filter(function(x){return x[1]!=null&&x[1]!==''}).map(function(x){return h('span',null,x[0]+' '+x[1])})))}
   var chips=h('div',{class:'chips'});
   ((a.fb&&a.fb.lexi_dung)||[]).forEach(function(x){chips.appendChild(h('span',{class:'chip ok'},'✓ '+esc(x)))});
   ((a.fb&&a.fb.lexi_chua_dung)||[]).forEach(function(x){chips.appendChild(h('span',{class:'chip try'},'thử: '+esc(x)))});
