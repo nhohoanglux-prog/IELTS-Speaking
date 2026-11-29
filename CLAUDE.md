@@ -3,6 +3,9 @@
 Trang web học IELTS Speaking (lớp anh Hiếu) của Phúc (Nho). Mục tiêu band 8.0.
 Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 
+## Tiết kiệm token
+- Làm việc nội bộ (code, lệnh, commit, ghi chú) bằng tiếng Anh; chỉ phần hiển thị cho Phúc mới viết tiếng Việt có dấu. Trả lời ngắn, không giảm chất lượng.
+
 ## Bắt đầu mỗi lần
 1. Đọc file này, rồi đọc CHANGELOG.md để biết đang ở phiên bản nào.
 2. Tài liệu buổi học (record, Lexi, đề) nằm trong Project claude.ai "MỤC TIÊU HỌC IELTS 8.0 CỦA NHO".
@@ -26,6 +29,8 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Không xóa nội dung cũ của Phúc nếu chưa hỏi.
 
 ## Luyện nói (trang tĩnh)
+- Ghi âm giọng thật bằng MediaRecorder song song với nhận diện chữ; có trình phát nghe lại và nút tải file; chọn giọng nhận diện (`spk_lang`). Chữ do Chrome nhận diện có thể sai, bản ghi là bản gốc để đối chiếu.
+- Khi dán phản hồi, các cụm Lexi gợi ý của câu (`hints`) và `lexi_dung` được coi là "đã luyện": mục Từ vựng và Anki tự tick sẵn (`nho_vocab_auto`), có bộ lọc riêng, tag DaLuyen.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude trả lời kèm khối ```json ở cuối; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).
