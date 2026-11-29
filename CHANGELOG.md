@@ -1,5 +1,10 @@
 # Nhật ký phiên bản
 
+## v1.3.0 (29/11/2026)
+### Mới
+- Mục "Từ vựng và Anki": một bảng gom Lexi anh Hiếu, từ vựng sổ tay, từ Part 2, từ gom từ các lần chữa bài và từ tự thêm; lọc theo nguồn, tìm kiếm, chọn dòng.
+- Xuất file .txt nhập thẳng vào Anki (Basic, deck "IELTS Speaking", cột tag); nút copy bảng dán vào Excel/Sheets; form thêm từ mới.
+
 ## v1.2.1 (29/11/2026)
 ### Sửa
 - Bỏ dòng mục tiêu thời gian; đồng hồ ẩn mặc định (vẫn chạy ngầm để tính từ/phút), nút "Hiện giây" để bật khi cần, nhớ lựa chọn.

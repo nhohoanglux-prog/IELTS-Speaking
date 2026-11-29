@@ -10,11 +10,12 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 
 ## Cấu trúc
 - `index.html`: toàn bộ trang, một file duy nhất, không cần build.
-  - Thanh trên có 4 mục: `#so-tay`, `#part-1`, `#part-2`, `#luyen-noi`.
+  - Thanh trên có 5 mục: `#so-tay`, `#part-1`, `#part-2`, `#luyen-noi`, `#tu-vung`.
   - Mỗi mục là một `<template id="t-...">`, được gắn vào Shadow DOM `#v-...` nên CSS không đè nhau.
   - JS: `initSotay(R)`, `initPart2(R)`, `initSpeak(R)`; `R` là shadow root của mục đó (dùng `R.getElementById`).
   - Dữ liệu trong JS: `LEX_BORED` (Lexi anh Hiếu), `TOPICS` (câu hỏi Part 1), `FRAME` (sườn Part 1), `D` (đề Part 2 Activities: flow + voc), `SAMPLES` (bài nói mẫu Part 2), `RULES` (quy tắc anh Hiếu dùng khi chữa bài).
   - Khối copy vào Google Docs: `<div class="doc" id="...">` + nút `<button class="btn" data-t="id">`. Định dạng Docs: Montserrat 11pt, dòng ý bắt đầu bằng "→ ", từ vựng dạng **Term** (pos): nghĩa (ví dụ).
+- Mục Từ vựng và Anki (`initVocab`): gom từ `LEX_BORED`, `window.NB_V` (sổ tay), đề Part 2, `tu_moi` trong `localStorage spk_hist`, và từ tự thêm (`nho_vocab_custom`); xuất .txt Anki (tab, html, Basic, deck IELTS Speaking, cột 3 là tag). Từ mới thêm vào các mảng này sẽ tự vào bảng.
 - `CHANGELOG.md`: lịch sử phiên bản.
 
 ## Quy ước nội dung

@@ -25,12 +25,13 @@ header.site nav a[aria-current="page"]{background:var(--bg);color:var(--orange)}
 </style>
 </head>
 <body>
-<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.2.1</small></div>
-<nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a></nav></header>
+<header class="site"><div class="logo">Sổ tay IELTS Speaking <span>của Nho</span> <small style="font:600 11px 'Be Vietnam Pro',sans-serif;color:#22302c;background:#fff;border:0;border-radius:99px;padding:2px 8px;vertical-align:3px">v1.3.0</small></div>
+<nav id="nav"><a href="#so-tay">Sổ tay</a><a href="#part-1">Part 1</a><a href="#part-2">Part 2</a><a href="#luyen-noi">Luyện nói</a><a href="#tu-vung">Từ vựng và Anki</a></nav></header>
 <div class="view" id="v-so-tay"></div>
 <div class="view" id="v-part-1"></div>
 <div class="view" id="v-part-2"></div>
 <div class="view" id="v-luyen-noi"></div>
+<div class="view" id="v-tu-vung"></div>
 
 <template id="t-so-tay"><style>
 /* Layout: sổ tay học — thanh buổi học trên cùng, mục lục dính bên trái, nội dung theo mục; điểm nhấn là "bút dạ xanh" giống chỗ anh Hiếu bôi trên bảng chấm điểm */
@@ -1003,6 +1004,54 @@ You should say: what the sport is · when and where you played it · why you sto
 <p class="muted small">Mình không sửa phần Tấm Cám, gym, sinh nhật, "unfriendly classmate" vì là bài của bạn khác.</p>
 </details></div>
 </div></div></template>
+<template id="t-tu-vung"><style>
+:host{--ink:#22302c;--mute:#6b7570;--line:#eedfcc;--deep:#0f7a5a;--orange:#ff6b35;--mint:#e2f5ec;display:block}
+*{box-sizing:border-box}
+.shell{color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.55;padding:20px 14px 70px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:14px}
+h1{font:800 clamp(28px,4.5vw,40px)/1.15 'Bricolage Grotesque','Be Vietnam Pro',sans-serif;margin:0}
+.sub{color:var(--mute);margin:0;max-width:75ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit}
+button{font-size:13.5px;font-weight:600;border:0;background:var(--orange);color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:var(--deep);color:var(--deep)}
+button.ok{background:#16a34a}
+select,input[type=text],textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.tw{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f8eddf;font-size:12.5px;z-index:1}
+td.t{font-weight:700;color:var(--deep)}
+td.ex{color:var(--mute);font-style:italic}
+.tag{display:inline-block;background:var(--mint);color:var(--deep);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;margin:1px 3px 1px 0}
+.note{font-size:13px;color:var(--mute)}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+details summary{cursor:pointer;font-weight:600;color:var(--deep)}
+ol{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
+code{background:#f8eddf;border-radius:4px;padding:0 4px}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+</style><div class="shell"><div class="wrap">
+<h1>Từ vựng và Anki</h1>
+<p class="sub">Một bảng gom mọi cụm từ mới: Lexi anh Hiếu, từ vựng sổ tay, từ trong Part 2, từ gom từ các lần chữa bài và từ bạn tự thêm. Chọn dòng cần học rồi xuất sang Anki.</p>
+<div class="card">
+<div class="row"><select id="src"></select><input type="text" id="q" placeholder="Tìm từ hoặc nghĩa" style="flex:1 1 200px"><button class="ghost" id="all">Chọn tất cả đang hiện</button><button class="ghost" id="none">Bỏ chọn hết</button><span class="note" id="cnt"></span></div>
+<div class="tw"><table><thead><tr><th></th><th>Từ / cụm</th><th>Loại</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th><th>Nguồn</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<div class="card">
+<b>Xuất sang Anki</b>
+<div class="row"><button id="dl">Tải file Anki (.txt)</button><button class="ghost" id="cpTsv">Copy bảng (dán vào Excel hoặc Sheets)</button><span class="note" id="st"></span></div>
+<details><summary>Cách nhập vào Anki (làm một lần)</summary>
+<ol><li>Mở Anki trên máy tính, bấm <b>File → Import</b> rồi chọn file .txt vừa tải.</li><li>Trong cửa sổ nhập, kiểm tra <b>Note type = Basic</b>, <b>Deck = IELTS Speaking</b>, <b>Field separator = Tab</b>, và đã tick <b>Allow HTML in fields</b> (file đã ghi sẵn các thiết lập này nên thường tự nhận).</li><li>Bấm <b>Import</b>. Mặt trước là cụm từ, mặt sau là nghĩa và ví dụ.</li><li>Lần sau tải file mới và nhập lại: Anki dùng cột đầu (cụm từ) để nhận biết thẻ cũ, nên không tạo thẻ trùng.</li></ol>
+<p class="note">Anki trên điện thoại (AnkiMobile, AnkiDroid) không nhập file này trực tiếp trong mọi trường hợp. Cách chắc nhất là nhập trên máy tính rồi đồng bộ qua AnkiWeb.</p></details>
+</div>
+<div class="card">
+<b>Thêm từ mới</b>
+<div class="add"><input type="text" id="aT" placeholder="Từ hoặc cụm (tiếng Anh)"><input type="text" id="aP" placeholder="Loại (n, v, adj, v.phr...)"><input type="text" id="aV" placeholder="Nghĩa tiếng Việt"><input type="text" id="aE" placeholder="Ví dụ (có thể để trống)"></div>
+<div class="row"><button id="aB">Thêm vào bảng</button><span class="note" id="aS"></span></div>
+</div>
+</div></div></template>
 <template id="t-luyen-noi"><style>
 :host{--bg:transparent;--card:#fff;--ink:#22302c;--mute:#6b7570;--line:#eedfcc;--acc:#ff6b35;--acc2:#e2f5ec;--green:#16a34a;--deep:#0f7a5a;--warn:#fff1df;--bad:#e5322d;--rec:#e5322d}
 *{box-sizing:border-box}
@@ -1125,7 +1174,7 @@ h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;font-weight:800
 
 <script>
 function initSotay(R){
-  var V = [
+  var V = window.NB_V = [
     ["forecast","/ˈfɔːkɑːst/","pho-kát-xt","bộ đề dự đoán","Speaking forecast Quý 3/2026"],
     ["craft","/krɑːft/","khráp-t","đồ thủ công","Have you made any crafts with paper?"],
     ["handcraft class","/ˈhændkrɑːft klɑːs/","hen-khráp-t khlát-x","lớp thủ công","khung ý Part 1 topic Paper"],
@@ -1598,10 +1647,82 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='h'||e.key==='H'){e.preventDefault();$('ask').click()}
  else if(e.key==='r'||e.key==='R'){e.preventDefault();$('draw').click()}
 });
+window.NHO={LEX:LEX_BORED,P2:P2};
 setMode(1);initCaps();
 }
+
+function initVocab(R){
+ function $(id){return R.getElementById(id)}
+ var CK='nho_vocab_custom',SK='nho_vocab_sel';
+ function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+ function lw(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ var custom=ls(CK,[]),sel=ls(SK,{});
+ function build(){
+  var rows=[],seen={};
+  function add(t,pos,vi,ex,src,tag){t=String(t||'').trim();if(!t)return;var k=t.toLowerCase();if(seen[k]){return}seen[k]=1;rows.push({t:t,pos:pos||'',vi:vi||'',ex:ex||'',src:src,tag:tag})}
+  var N=window.NHO||{};
+  (N.LEX||[]).forEach(function(x){add(x[0],x[2]==='c'?'collocation':'',x[1],'', 'Lexi anh Hiếu','Lexi_AnhHieu')});
+  (window.NB_V||[]).forEach(function(x){add(x[0],'',x[3],x[4],'Sổ tay buổi 1','SoTay_Buoi1')});
+  (N.P2||[]).forEach(function(d){(d.voc||[]).forEach(function(v){add(v[0],v[1],v[2],v[3],'Part 2: '+(d.tag||d.title),'Part2')})});
+  var h=ls('spk_hist',[]);h.forEach(function(a){((a.fb&&a.fb.tu_moi)||[]).forEach(function(v){add(v.term,v.pos,v.vi,v.vd,'Từ lần chữa bài','LanChuaBai')})});
+  custom.forEach(function(v){add(v.t,v.pos,v.vi,v.ex,'Bạn tự thêm','TuThem')});
+  return rows;
+ }
+ var rows=[];
+ function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+ function clean(x){return String(x==null?'':x).replace(/[\t\r\n]+/g,' ').trim()}
+ function visible(){var f=$('src').value,q=$('q').value.trim().toLowerCase();return rows.filter(function(r){return(f==='*'||r.src===f)&&(!q||(r.t+' '+r.vi+' '+r.ex).toLowerCase().indexOf(q)>=0)})}
+ function render(){
+  rows=build();
+  var cur=$('src').value||'*';var srcs=[];rows.forEach(function(r){if(srcs.indexOf(r.src)<0)srcs.push(r.src)});
+  var so=$('src');so.innerHTML='';var o=document.createElement('option');o.value='*';o.textContent='Tất cả nguồn ('+rows.length+')';so.appendChild(o);
+  srcs.forEach(function(s2){var op=document.createElement('option');op.value=s2;op.textContent=s2+' ('+rows.filter(function(r){return r.src===s2}).length+')';so.appendChild(op)});
+  so.value=srcs.indexOf(cur)>=0||cur==='*'?cur:'*';
+  var tb=$('tb');tb.innerHTML='';
+  visible().forEach(function(r){
+   var tr=document.createElement('tr');
+   var c0=document.createElement('td');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!sel[r.t.toLowerCase()];cb.setAttribute('aria-label','Chọn '+r.t);
+   cb.onchange=function(){if(cb.checked)sel[r.t.toLowerCase()]=1;else delete sel[r.t.toLowerCase()];lw(SK,sel);count()};c0.appendChild(cb);tr.appendChild(c0);
+   [['t',r.t],['',r.pos],['',r.vi],['ex',r.ex]].forEach(function(x){var td=document.createElement('td');if(x[0])td.className=x[0];td.textContent=x[1];tr.appendChild(td)});
+   var ts=document.createElement('td');var sp=document.createElement('span');sp.className='tag';sp.textContent=r.src;ts.appendChild(sp);tr.appendChild(ts);
+   tb.appendChild(tr)});
+  count();
+ }
+ function chosen(){return rows.filter(function(r){return sel[r.t.toLowerCase()]})}
+ function count(){var n=chosen().length;$('cnt').textContent='Đã chọn '+n+' / '+rows.length+' từ'}
+ function exportRows(){var c=chosen();return c.length?c:visible()}
+ function fileText(list){
+  var L=['#separator:tab','#html:true','#notetype:Basic','#deck:IELTS Speaking','#tags column:3'];
+  list.forEach(function(r){
+   var back=(r.pos?'<i>('+esc(clean(r.pos))+')</i> ':'')+esc(clean(r.vi))+(r.ex?'<br><br><i>'+esc(clean(r.ex))+'</i>':'');
+   L.push([esc(clean(r.t)),back,r.tag].join('\t'))});
+  return L.join('\n')+'\n';
+ }
+ function flash(b,m){var o=b.textContent;b.textContent=m;b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2200)}
+ $('dl').onclick=function(){
+  var list=exportRows();if(!list.length){$('st').textContent='Chưa có từ nào để xuất.';return}
+  var b=new Blob([fileText(list)],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='anki-ielts-speaking-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  $('st').textContent='Đã tạo file với '+list.length+' thẻ'+(chosen().length?' (các từ bạn chọn)':' (các từ đang hiện, vì bạn chưa chọn dòng nào)')+'.';
+ };
+ $('cpTsv').onclick=function(){
+  var list=exportRows();var t=['Từ / cụm\tLoại\tNghĩa\tVí dụ\tNguồn'].concat(list.map(function(r){return [clean(r.t),clean(r.pos),clean(r.vi),clean(r.ex),r.src].join('\t')})).join('\n');
+  var b=this;function ok(){flash(b,'Đã copy '+list.length+' dòng')}
+  try{navigator.clipboard.writeText(t).then(ok,function(){$('st').textContent='Không copy được, hãy dùng nút Tải file.'})}catch(e){$('st').textContent='Không copy được, hãy dùng nút Tải file.'}
+ };
+ $('all').onclick=function(){visible().forEach(function(r){sel[r.t.toLowerCase()]=1});lw(SK,sel);render()};
+ $('none').onclick=function(){sel={};lw(SK,sel);render()};
+ $('src').onchange=render;$('q').oninput=render;
+ $('aB').onclick=function(){
+  var t=$('aT').value.trim(),v=$('aV').value.trim();if(!t||!v){$('aS').textContent='Cần ít nhất từ và nghĩa tiếng Việt.';return}
+  custom.push({t:t,pos:$('aP').value.trim(),vi:v,ex:$('aE').value.trim()});lw(CK,custom);
+  ['aT','aP','aV','aE'].forEach(function(i){$(i).value=''});$('aS').textContent='Đã thêm "'+t+'".';render();
+ };
+ window.addEventListener('hashchange',function(){if(location.hash==='#tu-vung')render()});
+ render();
+}
+
 (function(){
- var NAMES=['so-tay','part-1','part-2','luyen-noi'],ROOTS={};
+ var NAMES=['so-tay','part-1','part-2','luyen-noi','tu-vung'],ROOTS={};
  function mount(n){var host=document.getElementById('v-'+n);var r=host.attachShadow({mode:'open'});r.appendChild(document.getElementById('t-'+n).content.cloneNode(true));ROOTS[n]=r;return r}
  NAMES.forEach(mount);
  function copyHandler(R){R.addEventListener('click',async function(e){
@@ -1615,7 +1736,7 @@ setMode(1);initCaps();
  })}
  initSotay(ROOTS['so-tay']);
  initPart2(ROOTS['part-2']);copyHandler(ROOTS['part-1']);copyHandler(ROOTS['part-2']);
- initSpeak(ROOTS['luyen-noi']);
+ initSpeak(ROOTS['luyen-noi']);initVocab(ROOTS['tu-vung']);
  NAMES.forEach(function(n){ROOTS[n].addEventListener('click',function(e){
   var a=e.target.closest('a[href^="#"]');if(!a)return;var id=decodeURIComponent(a.getAttribute('href').slice(1));
   if(NAMES.indexOf(id)>=0)return;
