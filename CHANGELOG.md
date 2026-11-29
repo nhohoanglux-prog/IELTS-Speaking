@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.17.0 (29/11/2026 19:06)
+### Mới
+- Phần chữa bài có **hai bản mẫu**: "Bài của bạn, đã sửa" (sườn + giữ nguyên lời và ý của bạn, chỉ sửa lỗi, cắt cho vừa độ dài) và "Cách nói khác" (cùng ý nhưng mỗi lần đổi cách mở đầu, từ nối, kiểu câu và thêm 2-3 từ hoặc Lexi mới in đậm, không lặp lại bản mẫu cũ). Khóa JSON mới `ban_mau_2`; lịch sử cũ vẫn hiện bình thường.
+
 ## v1.16.1 (29/11/2026 19:04)
 ### Sửa
 - Quy tắc "BREVITY": JSON chấm bài gọn hơn để đỡ tốn token. Không trích bảng tiêu chí IELTS trong phần ghi chú (vẫn dùng ngầm để chấm); phát âm chỉ liệt kê từ nghi vấn kèm gợi ý ngắn, không ghi % độ tin cậy; bỏ dòng độ dài bản mẫu; mỗi giải thích tối đa 12 chữ; ít mục hơn.

@@ -41,7 +41,8 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Mic (v1.12): `lastPart` giữ đoạn chưa chốt; `flushPart()` ghi nó vào ô chữ khi `onend` hoặc 1,5 giây sau khi bấm dừng, để không mất câu cuối.
 - Phản hồi (v1.12): Claude chỉ trả một khối JSON, chấm và gợi ý ở mức band 5-7.
 - Gửi chỉ file ghi âm (v1.14): nút `#audClaude` tải bản ghi với tên `IELTS__P<part>__<slug đề>__lexi-<slug1>_<slug2>__<ngày_giờ>.webm` (hàm `slug()`), đồng thời tạo `pending` (có trường `audio`). Nút `#audDir` (v1.16) chọn thư mục riêng bằng `showDirectoryPicker`, handle lưu IndexedDB `spk_fs`; `saveToDir()` ghi thẳng vào đó, không được thì tải về Downloads như cũ. Claude nhận file là chấm luôn theo mục AUDIO-ONLY MESSAGES trong quy tắc cố định, không hỏi lại.
-- Nguồn chấm (v1.15): điểm dựa trên bảng tiêu chí Speaking chính thức của IELTS (mục SCORING SOURCES trong quy tắc cố định); `ghi_chu` nêu câu tiêu chí làm căn cứ.
+- Nguồn chấm (v1.15): điểm dựa trên bảng tiêu chí Speaking chính thức của IELTS (mục SCORING SOURCES trong quy tắc cố định); dùng ngầm, không trích trong JSON (v1.16.1 BREVITY).
+- Hai bản mẫu (v1.17): `ban_mau` = sườn + bài của Phúc đã sửa; `ban_mau_2` = cách nói khác, mỗi lần thêm từ/cách diễn đạt mới; `renderFb` hiện cả hai.
 - Mic dùng Web Speech API (Chrome). Lịch sử lưu `localStorage` key `spk_hist` trên trình duyệt.
 - Nút "Copy gửi Claude chữa" chép prompt (quy tắc anh Hiếu + bài nói) để Phúc dán vào chat; Claude chỉ trả một khối ```json; Phúc dán lại vào ô "Dán phản hồi" để lưu.
 - Không đặt khóa API nào vào trang (kho là public).
