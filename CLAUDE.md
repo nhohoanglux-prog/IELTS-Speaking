@@ -7,7 +7,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Làm việc nội bộ (code, lệnh, commit, ghi chú) bằng tiếng Anh; chỉ phần hiển thị cho Phúc mới viết tiếng Việt có dấu. Trả lời ngắn, không giảm chất lượng.
 
 ## Bắt đầu mỗi lần
-0. Mọi chat trong Project dùng chung kiến thức qua kho này: xem `QUY-UOC-PROJECT.md` (đọc khi bắt đầu, lưu lại khi xong việc).
+0. Mỗi kỹ năng IELTS chỉ có MỘT bộ nhớ. Speaking = kho này + `quy-tac-cham-speaking.md` (mục PROJECT STRUCTURE) + skill so-tay-ielts-speaking + bộ nhớ areas/ielts-study.md. Mọi chat đọc ở đây khi bắt đầu, lưu lại khi xong việc.
 1. Đọc file này, rồi đọc CHANGELOG.md để biết đang ở phiên bản nào.
 2. Tài liệu buổi học (record, Lexi, đề) nằm trong Project claude.ai "MỤC TIÊU HỌC IELTS 8.0 CỦA NHO".
 3. Trả lời Phúc bằng tiếng Việt có dấu.
@@ -20,6 +20,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
   - Dữ liệu trong JS: `LEX_BORED` (Lexi anh Hiếu), `TOPICS` (câu hỏi Part 1), `FRAME` (sườn Part 1), `D` (đề Part 2 Activities: flow + voc), `SAMPLES` (bài nói mẫu Part 2), `RULES` (quy tắc anh Hiếu dùng khi chữa bài).
   - Khối copy vào Google Docs: `<div class="doc" id="...">` + nút `<button class="btn" data-t="id">`. Định dạng Docs: Montserrat 11pt, dòng ý bắt đầu bằng "→ ", từ vựng dạng **Term** (pos): nghĩa (ví dụ).
 - Mục Từ vựng và Anki (`initVocab`): gom từ `LEX_BORED`, `window.NB_V` (sổ tay), đề Part 2, `tu_moi` trong `localStorage spk_hist`, và từ tự thêm (`nho_vocab_custom`); xuất .txt Anki (tab, html, Basic, deck IELTS Speaking, cột 3 là tag). Từ mới thêm vào các mảng này sẽ tự vào bảng.
+- `suon-va-bai-mau.html` (v1.20): sườn và bài mẫu Part 1/Part 2 (thay artifact cũ "Speaking: Sườn và bài mẫu"), mở từ nút "Sườn và bài mẫu" trên thanh trên. Thêm sườn/bài mẫu mới thì sửa file này.
 - `CHANGELOG.md`: lịch sử phiên bản.
 
 ## Quy ước nội dung

@@ -1,5 +1,12 @@
 # Nhật ký phiên bản
 
+## v1.20.0 (01/12/2026 21:34)
+### Mới
+- Gom Speaking về một chỗ: trang `suon-va-bai-mau.html` (sườn + bài mẫu Part 1, Part 2, Feeling bored, bản "Cách nói khác"), có nút trên thanh trên.
+- Mục PROJECT STRUCTURE trong quy tắc: mỗi kỹ năng chỉ một bộ nhớ (1 kho, 1 file .md, 1 skill, 1 file bộ nhớ).
+### Bỏ
+- QUY-UOC-PROJECT.md (gộp vào quy-tac-cham-speaking.md).
+
 ## v1.19.0 (01/12/2026 21:29)
 ### Mới
 - Thêm QUY-UOC-PROJECT.md: quy ước mọi chat trong Project đọc GitHub khi bắt đầu và lưu lại khi xong.
