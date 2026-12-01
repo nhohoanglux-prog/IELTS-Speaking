@@ -2,6 +2,7 @@
 
 ## v1.19.0 (01/12/2026 21:29)
 ### Mới
+- Thêm QUY-UOC-PROJECT.md: quy ước mọi chat trong Project đọc GitHub khi bắt đầu và lưu lại khi xong.
 - Thêm quy tắc buổi học 01/12 của anh Hiếu vào RULES, FIXED_RULES và quy-tac-cham-speaking.md: không lặp câu hỏi, mỗi câu ít nhất một cụm sáng nói trọn cụm, không dùng lại cụm, kill time và make the most of my downtime, useful/helpful/productive, callback script, got injured, cách luyện fluency.
 
 ## v1.18.1 (01/12/2026 20:55)

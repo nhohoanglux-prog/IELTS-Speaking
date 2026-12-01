@@ -7,6 +7,7 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 - Làm việc nội bộ (code, lệnh, commit, ghi chú) bằng tiếng Anh; chỉ phần hiển thị cho Phúc mới viết tiếng Việt có dấu. Trả lời ngắn, không giảm chất lượng.
 
 ## Bắt đầu mỗi lần
+0. Mọi chat trong Project dùng chung kiến thức qua kho này: xem `QUY-UOC-PROJECT.md` (đọc khi bắt đầu, lưu lại khi xong việc).
 1. Đọc file này, rồi đọc CHANGELOG.md để biết đang ở phiên bản nào.
 2. Tài liệu buổi học (record, Lexi, đề) nằm trong Project claude.ai "MỤC TIÊU HỌC IELTS 8.0 CỦA NHO".
 3. Trả lời Phúc bằng tiếng Việt có dấu.
