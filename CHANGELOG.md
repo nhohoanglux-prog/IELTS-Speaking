@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.19.0 (01/12/2026 21:29)
+### Mới
+- Thêm quy tắc buổi học 01/12 của anh Hiếu vào RULES, FIXED_RULES và quy-tac-cham-speaking.md: không lặp câu hỏi, mỗi câu ít nhất một cụm sáng nói trọn cụm, không dùng lại cụm, kill time và make the most of my downtime, useful/helpful/productive, callback script, got injured, cách luyện fluency.
+
 ## v1.18.1 (01/12/2026 20:55)
 ### Sửa
 - Part 2 clothing viết lại đúng câu chuyện thật: 2 năm đó là học các đồ án nhỏ (mỗi đồ án 6 đến 9 weeks), làm 16 đến 18 giờ liên tục, có lúc thức trắng hơn 24 giờ, nhiều deadline trong một đêm, mưa vẫn đi xa gặp giáo viên hướng dẫn, giữ GPA cao để có học bổng; nhận áo trên sân khấu lễ vinh danh của trường. Bỏ ý sai "làm project cho đội". Từ vựng 15 mục (design project, scale model, exhausted, feel discouraged, keep going…), bài mẫu 256 từ.
