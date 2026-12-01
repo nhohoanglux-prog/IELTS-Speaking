@@ -1,5 +1,12 @@
 # Nhật ký phiên bản
 
+## v1.18.0 (01/12/2026 20:49)
+### Mới
+- Part 2 "Describe a piece of clothing you wear" hoàn thiện theo áo polo UAH đen của Phúc (huy hiệu danh dự sau 2 năm dựng portfolio và làm project cho đội): Idea Flow 3 màn, 12 từ/cụm dùng được, bài nói mẫu 209 từ (ý thêm có (*)). Có trong mục Part 2, Luyện nói (đề Part 2) và bảng Từ vựng/Anki (tag "Clothing").
+### Sửa
+- Bỏ mục clothing rỗng cũ trong danh sách đề Part 2 của Luyện nói.
+- Chưa có chi tiết thật: tên dự án cụ thể trong 2 năm, ngày nhận áo.
+
 ## v1.17.0 (29/11/2026 19:06)
 ### Mới
 - Phần chữa bài có **hai bản mẫu**: "Bài của bạn, đã sửa" (sườn + giữ nguyên lời và ý của bạn, chỉ sửa lỗi, cắt cho vừa độ dài) và "Cách nói khác" (cùng ý nhưng mỗi lần đổi cách mở đầu, từ nối, kiểu câu và thêm 2-3 từ hoặc Lexi mới in đậm, không lặp lại bản mẫu cũ). Khóa JSON mới `ban_mau_2`; lịch sử cũ vẫn hiện bình thường.
