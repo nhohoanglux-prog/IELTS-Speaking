@@ -1,5 +1,9 @@
 # Nhật ký phiên bản
 
+## v1.18.1 (01/12/2026 20:55)
+### Sửa
+- Part 2 clothing viết lại đúng câu chuyện thật: 2 năm đó là học các đồ án nhỏ (mỗi đồ án 6 đến 9 weeks), làm 16 đến 18 giờ liên tục, có lúc thức trắng hơn 24 giờ, nhiều deadline trong một đêm, mưa vẫn đi xa gặp giáo viên hướng dẫn, giữ GPA cao để có học bổng; nhận áo trên sân khấu lễ vinh danh của trường. Bỏ ý sai "làm project cho đội". Từ vựng 15 mục (design project, scale model, exhausted, feel discouraged, keep going…), bài mẫu 256 từ.
+
 ## v1.18.0 (01/12/2026 20:49)
 ### Mới
 - Part 2 "Describe a piece of clothing you wear" hoàn thiện theo áo polo UAH đen của Phúc (huy hiệu danh dự sau 2 năm dựng portfolio và làm project cho đội): Idea Flow 3 màn, 12 từ/cụm dùng được, bài nói mẫu 209 từ (ý thêm có (*)). Có trong mục Part 2, Luyện nói (đề Part 2) và bảng Từ vựng/Anki (tag "Clothing").
