@@ -55,3 +55,6 @@ Link trang: https://nhohoanglux-prog.github.io/ielts-speaking/
 3. Ghi mục mới lên đầu CHANGELOG.md: ngày, Mới / Sửa / Bỏ.
 4. Commit và push lên `main`. GitHub Pages tự cập nhật sau khoảng 1 phút.
 5. Cập nhật lại file này nếu cấu trúc thay đổi.
+
+## ⛔ Làm theo ảnh ref (Phúc, 17.12.2026, BẮT BUỘC)
+Trước khi làm theo ảnh ref: phóng to ảnh, lập bảng cho từng thành phần (số lượng, ngang/dọc, kích thước và tỷ lệ, cách mỗi mép, khoảng cách giữa các cái, lớp trong/ngoài, xử lý góc). Số ước từ ảnh ghi là SUY LUẬN; không rõ thì hỏi. Làm xong đối chiếu lại từng dòng với ref.
